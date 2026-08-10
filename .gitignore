@@ -1,0 +1,15 @@
+node_modules/
+npm-debug.log*
+
+# Base de datos local del prototipo (se genera con `npm run seed`)
+server/data/db.json
+server/data/db.json.tmp
+
+# Archivos subidos por el admin (imágenes/videos de producto y fondo)
+public/uploads/products/*
+public/uploads/background/*
+!public/uploads/products/.gitkeep
+!public/uploads/background/.gitkeep
+
+.env
+.DS_Store
