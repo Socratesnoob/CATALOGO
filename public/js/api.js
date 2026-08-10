@@ -23,8 +23,11 @@ const Api = {
   me: () => Api.request('/api/auth/me'),
   login: (email, password) =>
     Api.request('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
-  register: (name, email, password) =>
-    Api.request('/api/auth/register', { method: 'POST', body: JSON.stringify({ name, email, password }) }),
+  register: (name, email, password, acceptTerms) =>
+    Api.request('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({ name, email, password, acceptTerms })
+    }),
   logout: () => Api.request('/api/auth/logout', { method: 'POST' }),
 
   getCategories: () => Api.request('/api/categories'),
@@ -46,7 +49,44 @@ const Api = {
   getSettings: () => Api.request('/api/settings'),
   updateSettings: (payload) => Api.request('/api/settings', { method: 'PUT', body: JSON.stringify(payload) }),
   uploadBackground: (formData) => Api.request('/api/settings/background', { method: 'POST', body: formData }),
-  removeBackground: () => Api.request('/api/settings/background', { method: 'DELETE' })
+  removeBackground: () => Api.request('/api/settings/background', { method: 'DELETE' }),
+  createCustomField: (field) => Api.request('/api/settings/custom-fields', { method: 'POST', body: JSON.stringify(field) }),
+  updateCustomField: (id, field) =>
+    Api.request(`/api/settings/custom-fields/${id}`, { method: 'PUT', body: JSON.stringify(field) }),
+  deleteCustomField: (id) => Api.request(`/api/settings/custom-fields/${id}`, { method: 'DELETE' }),
+
+  acceptTerms: () => Api.request('/api/auth/accept-terms', { method: 'POST' }),
+
+  getVideos: (category) => Api.request(`/api/videos${category ? `?category=${encodeURIComponent(category)}` : ''}`),
+  createVideo: (formData) => Api.request('/api/videos', { method: 'POST', body: formData }),
+  deleteVideo: (id) => Api.request(`/api/videos/${id}`, { method: 'DELETE' }),
+  likeVideo: (id) => Api.request(`/api/videos/${id}/like`, { method: 'POST' }),
+  commentVideo: (id, text) =>
+    Api.request(`/api/videos/${id}/comments`, { method: 'POST', body: JSON.stringify({ text }) }),
+  deleteVideoComment: (id, commentId) =>
+    Api.request(`/api/videos/${id}/comments/${commentId}`, { method: 'DELETE' }),
+
+  getOrders: () => Api.request('/api/orders'),
+  getOrder: (id) => Api.request(`/api/orders/${id}`),
+  createOrder: (order) => Api.request('/api/orders', { method: 'POST', body: JSON.stringify(order) }),
+  updateOrderStatus: (id, status, note) =>
+    Api.request(`/api/orders/${id}/status`, { method: 'PUT', body: JSON.stringify({ status, note }) }),
+  deleteOrder: (id) => Api.request(`/api/orders/${id}`, { method: 'DELETE' }),
+  trackOrder: (code) => Api.request(`/api/orders/track/${encodeURIComponent(code)}`),
+
+  getReviews: () => Api.request('/api/reviews'),
+  createReview: (rating, comment) =>
+    Api.request('/api/reviews', { method: 'POST', body: JSON.stringify({ rating, comment }) }),
+  deleteReview: (id) => Api.request(`/api/reviews/${id}`, { method: 'DELETE' }),
+
+  getLive: () => Api.request('/api/live'),
+  startLive: (title, streamUrl) =>
+    Api.request('/api/live/start', { method: 'POST', body: JSON.stringify({ title, streamUrl }) }),
+  endLive: () => Api.request('/api/live/end', { method: 'POST' }),
+  sendCoupon: (code, description) =>
+    Api.request('/api/live/coupon', { method: 'POST', body: JSON.stringify({ code, description }) }),
+
+  getChatHistory: () => Api.request('/api/chat/history')
 };
 
 const STOCK_LABELS = {

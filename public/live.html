@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!--SEO_META-->
+  <link rel="stylesheet" href="/css/styles.css" />
+  <!--ANALYTICS-->
+</head>
+<body>
+  <div class="dynamic-background" id="dynamicBackground" data-empty="true"></div>
+
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-name" id="brandName">Killa</span>
+      <span class="brand-tagline" id="brandTagline">Skincare Coreano</span>
+    </a>
+    <nav class="site-nav" id="siteNav"></nav>
+    <div class="header-actions" id="headerActions"></div>
+  </header>
+
+  <main class="container">
+    <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+      <h1 style="margin:0; font-family:var(--font-script); color:var(--color-rose-deep); font-size:2rem;">En Vivo</h1>
+      <span class="live-badge" id="liveBadge" hidden>En vivo</span>
+    </div>
+
+    <div id="moduleOffState" class="empty-state" hidden>
+      La transmisión en vivo está desactivada actualmente. Vuelve pronto.
+    </div>
+
+    <div id="liveContent" class="live-layout" hidden>
+      <div>
+        <div class="live-player-wrap" id="livePlayerWrap">
+          <div class="live-offline">Sin transmisión en este momento</div>
+        </div>
+        <h2 id="liveTitle" style="margin-bottom:0;"></h2>
+        <div id="couponBanner"></div>
+      </div>
+
+      <div class="chat-panel">
+        <div class="chat-messages" id="chatMessages"></div>
+        <form class="chat-form" id="chatForm">
+          <input type="text" id="chatInput" placeholder="Escribe un mensaje..." maxlength="500" required />
+          <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <p class="copyright-footer" id="copyrightFooter"></p>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/live.js"></script>
+</body>
+</html>

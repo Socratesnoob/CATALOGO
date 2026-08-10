@@ -1,7 +1,6 @@
 // Lógica de la vista de cliente/invitado: catálogo de solo lectura + filtros.
 
 const els = {
-  headerActions: document.getElementById('headerActions'),
   categoryStrip: document.getElementById('categoryStrip'),
   categorySelect: document.getElementById('categorySelect'),
   searchInput: document.getElementById('searchInput'),
@@ -10,36 +9,10 @@ const els = {
   applyFiltersBtn: document.getElementById('applyFiltersBtn'),
   clearFiltersBtn: document.getElementById('clearFiltersBtn'),
   productGrid: document.getElementById('productGrid'),
-  emptyState: document.getElementById('emptyState'),
-  dynamicBackground: document.getElementById('dynamicBackground')
+  emptyState: document.getElementById('emptyState')
 };
 
 let activeCategory = '';
-
-function renderHeader(user) {
-  if (user) {
-    els.headerActions.innerHTML = `
-      <span class="hint">Hola, ${escapeHtml(user.name)}</span>
-      ${user.role === 'admin' ? '<a class="btn btn-outline btn-sm" href="/admin.html">Panel admin</a>' : ''}
-      <button class="btn btn-ghost btn-sm" id="logoutBtn">Cerrar sesión</button>
-    `;
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
-      await Api.logout();
-      window.location.reload();
-    });
-  } else {
-    els.headerActions.innerHTML = `
-      <a class="btn btn-ghost btn-sm" href="/login.html">Iniciar sesión</a>
-      <a class="btn btn-primary btn-sm" href="/register.html">Crear cuenta</a>
-    `;
-  }
-}
-
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str ?? '';
-  return div.innerHTML;
-}
 
 function renderCategoryChips(categories) {
   const chips = [`<button class="category-chip ${activeCategory === '' ? 'active' : ''}" data-category="">Todas</button>`]
@@ -104,15 +77,13 @@ async function loadProducts() {
 }
 
 async function init() {
-  const [{ user }, { categories }, { settings }] = await Promise.all([
-    Api.me().catch(() => ({ user: null })),
-    Api.getCategories(),
-    Api.getSettings().catch(() => ({ settings: null }))
+  const [{ settings }, { categories }] = await Promise.all([
+    bootstrapPublicPage('/'),
+    Api.getCategories()
   ]);
 
-  renderHeader(user);
+  document.getElementById('contactStrip').innerHTML = contactStripHtml(settings);
   renderCategoryChips(categories);
-  renderDynamicBackground(els.dynamicBackground, settings && settings.background);
   await loadProducts();
 
   els.categorySelect.addEventListener('change', () => {

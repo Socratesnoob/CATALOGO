@@ -1,13 +1,18 @@
-// Lógica del panel de administración: guarda de acceso + CRUD de categorías/productos + fondo.
-
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str ?? '';
-  return div.innerHTML;
-}
+// Lógica del panel de administración: guarda de acceso + CRUD de todos los
+// módulos (productos, categorías, videos, pedidos, en vivo, reseñas,
+// apariencia y configuración general/extensible). escapeHtml, STOCK_LABELS,
+// formatPrice y starRowHtml vienen de api.js / common.js (cargados antes).
 
 let categoriesCache = [];
 let editingProductId = null;
+let settingsCache = null;
+
+const FEATURE_LABELS = {
+  whatsapp: { name: 'Botón de WhatsApp', desc: 'Botón flotante para contacto y ventas directas.' },
+  videos: { name: 'Videos Interactivos', desc: 'Galería de videos por categoría con likes y comentarios.' },
+  orderTracking: { name: 'Rastreo de Pedidos', desc: 'Seguimiento de pedidos con enlace único compartible.' },
+  liveStreaming: { name: 'Transmisión en Vivo', desc: 'Panel de en vivo + chat general con cupones.' }
+};
 
 // ---------------------------------------------------------------------
 // Guarda de acceso: solo usuarios con role "admin" pueden ver el panel.
@@ -63,8 +68,10 @@ async function loadCategories() {
   const { categories } = await Api.getCategories();
   categoriesCache = categories;
 
-  const select = document.getElementById('categoryId');
-  select.innerHTML = categories.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+  const options = categories.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+  document.getElementById('categoryId').innerHTML = options;
+  const videoCategorySelect = document.getElementById('videoCategoryId');
+  if (videoCategorySelect) videoCategorySelect.innerHTML = options;
 
   const tbody = document.getElementById('categoriesTableBody');
   tbody.innerHTML = categories
@@ -224,12 +231,222 @@ function setupProductForm() {
 }
 
 // ---------------------------------------------------------------------
+// Videos
+// ---------------------------------------------------------------------
+async function loadVideosAdmin() {
+  const { videos } = await Api.getVideos();
+  const tbody = document.getElementById('videosTableBody');
+  tbody.innerHTML = videos
+    .map(
+      (v) => `
+      <tr>
+        <td>${escapeHtml(v.title)}</td>
+        <td>${v.category ? escapeHtml(v.category.name) : '—'}</td>
+        <td>${v.likeCount}</td>
+        <td>${v.commentCount}</td>
+        <td class="table-actions"><button class="btn btn-danger btn-sm" data-delete-video="${v.id}">Eliminar</button></td>
+      </tr>`
+    )
+    .join('');
+
+  tbody.querySelectorAll('[data-delete-video]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (!confirm('¿Eliminar este video?')) return;
+      await Api.deleteVideo(Number(btn.dataset.deleteVideo));
+      await loadVideosAdmin();
+    });
+  });
+}
+
+function setupVideoForm() {
+  document.getElementById('videoForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData();
+    formData.append('title', document.getElementById('videoTitle').value.trim());
+    formData.append('description', document.getElementById('videoDescription').value.trim());
+    formData.append('categoryId', document.getElementById('videoCategoryId').value);
+    formData.append('thumbnailUrl', document.getElementById('videoThumbnail').value.trim());
+    formData.append('url', document.getElementById('videoUrl').value.trim());
+    const file = document.getElementById('videoFile').files[0];
+    if (file) formData.append('video', file);
+
+    try {
+      await Api.createVideo(formData);
+      document.getElementById('videoForm').reset();
+      await loadVideosAdmin();
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+}
+
+// ---------------------------------------------------------------------
+// Pedidos
+// ---------------------------------------------------------------------
+const ORDER_STATUS_LABELS = { preparing: 'En preparación', shipped: 'En camino', delivered: 'Entregado' };
+
+function parseOrderItemsInput(text) {
+  return text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const [title, qty, price] = line.split(',').map((s) => s.trim());
+      return { title, qty: Number(qty) || 1, price: Number(price) || 0 };
+    });
+}
+
+async function loadOrdersAdmin() {
+  const { orders } = await Api.getOrders();
+  const tbody = document.getElementById('ordersTableBody');
+  tbody.innerHTML = orders
+    .map(
+      (o) => `
+      <tr>
+        <td>${escapeHtml(o.customerName)}</td>
+        <td><code>${escapeHtml(o.trackingCode)}</code></td>
+        <td>
+          <select data-status="${o.id}">
+            ${Object.entries(ORDER_STATUS_LABELS)
+              .map(([value, label]) => `<option value="${value}" ${value === o.status ? 'selected' : ''}>${label}</option>`)
+              .join('')}
+          </select>
+        </td>
+        <td class="table-actions">
+          <a class="btn btn-outline btn-sm" href="/rastreo/${o.trackingCode}" target="_blank" rel="noopener">Ver enlace</a>
+          <button class="btn btn-sage btn-sm" data-whatsapp-order="${o.id}">WhatsApp</button>
+          <button class="btn btn-danger btn-sm" data-delete-order="${o.id}">Eliminar</button>
+        </td>
+      </tr>`
+    )
+    .join('');
+
+  tbody.querySelectorAll('[data-status]').forEach((select) => {
+    select.addEventListener('change', async () => {
+      try {
+        await Api.updateOrderStatus(Number(select.dataset.status), select.value);
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+  });
+
+  tbody.querySelectorAll('[data-delete-order]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (!confirm('¿Eliminar este pedido?')) return;
+      await Api.deleteOrder(Number(btn.dataset.deleteOrder));
+      await loadOrdersAdmin();
+    });
+  });
+
+  tbody.querySelectorAll('[data-whatsapp-order]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const order = orders.find((o) => o.id === Number(btn.dataset.whatsappOrder));
+      const trackingUrl = `${window.location.origin}/rastreo/${order.trackingCode}`;
+      const link = buildWhatsappLink(
+        settingsCache.whatsapp,
+        `tu pedido — puedes ver el estado aquí: ${trackingUrl}`
+      );
+      if (!link) return alert('Configura el número de WhatsApp en Configuración primero.');
+      window.open(link, '_blank');
+    });
+  });
+}
+
+function setupOrderForm() {
+  document.getElementById('orderForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const items = parseOrderItemsInput(document.getElementById('orderItems').value);
+    if (items.length === 0) return alert('Agrega al menos un producto (título, cantidad, precio).');
+    try {
+      const { trackingUrl } = await Api.createOrder({
+        customerName: document.getElementById('orderCustomerName').value.trim(),
+        customerPhone: document.getElementById('orderCustomerPhone').value.trim(),
+        items
+      });
+      document.getElementById('orderForm').reset();
+      await loadOrdersAdmin();
+      alert(`Pedido creado. Enlace de seguimiento: ${window.location.origin}${trackingUrl}`);
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+}
+
+// ---------------------------------------------------------------------
+// En vivo
+// ---------------------------------------------------------------------
+async function loadLiveAdmin() {
+  const { live } = await Api.getLive();
+  const tag = document.getElementById('liveStatusTag');
+  tag.textContent = live.isLive ? `🔴 En vivo: ${live.title}` : 'Sin transmisión activa';
+  document.getElementById('liveTitleInput').value = live.title || '';
+  document.getElementById('liveUrlInput').value = live.streamUrl || '';
+}
+
+function setupLiveForms() {
+  document.getElementById('liveStartForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await Api.startLive(document.getElementById('liveTitleInput').value.trim(), document.getElementById('liveUrlInput').value.trim());
+      await loadLiveAdmin();
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+
+  document.getElementById('liveEndBtn').addEventListener('click', async () => {
+    await Api.endLive();
+    await loadLiveAdmin();
+  });
+
+  document.getElementById('couponForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await Api.sendCoupon(document.getElementById('couponCode').value.trim(), document.getElementById('couponDescription').value.trim());
+      document.getElementById('couponForm').reset();
+      alert('Cupón enviado al chat en vivo.');
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+}
+
+// ---------------------------------------------------------------------
+// Reseñas
+// ---------------------------------------------------------------------
+async function loadReviewsAdmin() {
+  const { reviews, average, count } = await Api.getReviews();
+  document.getElementById('adminRatingAverage').textContent = count ? average.toFixed(1) : '—';
+  document.getElementById('adminRatingCount').textContent = count ? `(${count} reseña(s))` : 'Sin reseñas todavía';
+
+  const tbody = document.getElementById('reviewsTableBody');
+  tbody.innerHTML = reviews
+    .map(
+      (r) => `
+      <tr>
+        <td>${escapeHtml(r.userName)}</td>
+        <td>${starRowHtml(r.rating, false)}</td>
+        <td>${escapeHtml(r.comment || '')}</td>
+        <td><button class="btn btn-danger btn-sm" data-delete-review="${r.id}">Eliminar</button></td>
+      </tr>`
+    )
+    .join('');
+
+  tbody.querySelectorAll('[data-delete-review]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (!confirm('¿Eliminar esta reseña?')) return;
+      await Api.deleteReview(Number(btn.dataset.deleteReview));
+      await loadReviewsAdmin();
+    });
+  });
+}
+
+// ---------------------------------------------------------------------
 // Apariencia / Fondo dinámico
 // ---------------------------------------------------------------------
 async function loadAppearance() {
   const { settings } = await Api.getSettings();
-  document.getElementById('siteName').value = settings.siteName || '';
-
   const preview = document.getElementById('currentBackgroundPreview');
   if (!settings.background || settings.background.type === 'none') {
     preview.innerHTML = '<p class="hint">No hay fondo configurado actualmente.</p>';
@@ -261,12 +478,163 @@ function setupAppearanceForms() {
     await Api.removeBackground();
     await loadAppearance();
   });
+}
 
-  document.getElementById('siteNameForm').addEventListener('submit', async (e) => {
+// ---------------------------------------------------------------------
+// Configuración general (extensible): módulos, identidad/contacto, T&C, SEO, campos personalizados
+// ---------------------------------------------------------------------
+function renderFeatureToggles(features) {
+  const list = document.getElementById('featureToggleList');
+  list.innerHTML = Object.entries(FEATURE_LABELS)
+    .map(
+      ([key, meta]) => `
+      <div class="feature-toggle-row">
+        <div>
+          <div class="feature-name">${meta.name}</div>
+          <div class="feature-desc">${meta.desc}</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" data-feature="${key}" ${features[key] ? 'checked' : ''} />
+          <span class="switch-track"></span>
+        </label>
+      </div>`
+    )
+    .join('');
+
+  list.querySelectorAll('[data-feature]').forEach((input) => {
+    input.addEventListener('change', async () => {
+      try {
+        const { settings } = await Api.updateSettings({ features: { [input.dataset.feature]: input.checked } });
+        settingsCache = settings;
+      } catch (err) {
+        alert(err.message);
+        input.checked = !input.checked;
+      }
+    });
+  });
+}
+
+function renderCustomFields(fields) {
+  const list = document.getElementById('customFieldsList');
+  list.innerHTML = fields
+    .map(
+      (f) => `
+      <div class="custom-field-row">
+        <input type="text" value="${escapeHtml(f.key)}" data-cf-key="${f.id}" />
+        <input type="text" value="${escapeHtml(f.label)}" data-cf-label="${f.id}" />
+        <input type="text" value="${escapeHtml(f.value)}" data-cf-value="${f.id}" />
+        <button class="btn btn-outline btn-sm" data-cf-save="${f.id}">Guardar</button>
+        <button class="btn btn-danger btn-sm" data-cf-delete="${f.id}">✕</button>
+      </div>`
+    )
+    .join('');
+
+  list.querySelectorAll('[data-cf-save]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.cfSave;
+      try {
+        await Api.updateCustomField(id, {
+          key: list.querySelector(`[data-cf-key="${id}"]`).value.trim(),
+          label: list.querySelector(`[data-cf-label="${id}"]`).value.trim(),
+          value: list.querySelector(`[data-cf-value="${id}"]`).value.trim()
+        });
+        alert('Campo actualizado.');
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+  });
+
+  list.querySelectorAll('[data-cf-delete]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      await Api.deleteCustomField(btn.dataset.cfDelete);
+      await loadSettingsAdmin();
+    });
+  });
+}
+
+async function loadSettingsAdmin() {
+  const { settings } = await Api.getSettings();
+  settingsCache = settings;
+
+  renderFeatureToggles(settings.features);
+
+  document.getElementById('siteName').value = settings.siteName || '';
+  document.getElementById('tagline').value = settings.tagline || '';
+  document.getElementById('officeAddress').value = settings.officeAddress || '';
+  document.getElementById('whatsappPhone').value = settings.whatsapp.phone || '';
+  document.getElementById('whatsappTemplate').value = settings.whatsapp.messageTemplate || '';
+
+  document.getElementById('termsContent').value = settings.termsAndConditions.content || '';
+  document.getElementById('termsVersionTag').textContent = `Versión vigente: ${settings.termsAndConditions.version}`;
+
+  document.getElementById('seoDescription').value = settings.seo.description || '';
+  document.getElementById('seoKeywords').value = settings.seo.keywords || '';
+  document.getElementById('seoOgImage').value = settings.seo.ogImage || '';
+  document.getElementById('gaId').value = settings.analytics.googleAnalyticsId || '';
+
+  renderCustomFields(settings.customFields);
+}
+
+function setupSettingsForms() {
+  document.getElementById('generalSettingsForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     try {
-      await Api.updateSettings({ siteName: document.getElementById('siteName').value.trim() });
-      alert('Nombre del sitio actualizado.');
+      await Api.updateSettings({
+        siteName: document.getElementById('siteName').value.trim(),
+        tagline: document.getElementById('tagline').value.trim(),
+        officeAddress: document.getElementById('officeAddress').value.trim(),
+        whatsapp: {
+          phone: document.getElementById('whatsappPhone').value.trim(),
+          messageTemplate: document.getElementById('whatsappTemplate').value.trim()
+        }
+      });
+      alert('Identidad y contacto actualizados.');
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+
+  document.getElementById('termsForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      const { settings } = await Api.updateSettings({
+        termsAndConditions: { content: document.getElementById('termsContent').value.trim() }
+      });
+      document.getElementById('termsVersionTag').textContent = `Versión vigente: ${settings.termsAndConditions.version}`;
+      alert('Términos y Condiciones actualizados. Los usuarios deberán aceptarlos de nuevo.');
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+
+  document.getElementById('seoForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await Api.updateSettings({
+        seo: {
+          description: document.getElementById('seoDescription').value.trim(),
+          keywords: document.getElementById('seoKeywords').value.trim(),
+          ogImage: document.getElementById('seoOgImage').value.trim()
+        },
+        analytics: { googleAnalyticsId: document.getElementById('gaId').value.trim() }
+      });
+      alert('SEO y analítica actualizados.');
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+
+  document.getElementById('customFieldForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await Api.createCustomField({
+        key: document.getElementById('customFieldKey').value.trim(),
+        label: document.getElementById('customFieldLabel').value.trim(),
+        value: document.getElementById('customFieldValue').value.trim()
+      });
+      document.getElementById('customFieldForm').reset();
+      await loadSettingsAdmin();
     } catch (err) {
       alert(err.message);
     }
@@ -283,9 +651,20 @@ function setupAppearanceForms() {
   setupNav();
   setupCategoryForm();
   setupProductForm();
+  setupVideoForm();
+  setupOrderForm();
+  setupLiveForms();
   setupAppearanceForms();
+  setupSettingsForms();
 
   await loadCategories();
-  await loadProducts();
-  await loadAppearance();
+  await Promise.all([
+    loadProducts(),
+    loadVideosAdmin(),
+    loadOrdersAdmin(),
+    loadLiveAdmin(),
+    loadReviewsAdmin(),
+    loadAppearance(),
+    loadSettingsAdmin()
+  ]);
 })();

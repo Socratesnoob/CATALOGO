@@ -5,11 +5,13 @@ npm-debug.log*
 server/data/db.json
 server/data/db.json.tmp
 
-# Archivos subidos por el admin (imágenes/videos de producto y fondo)
+# Archivos subidos por el admin (imágenes/videos de producto, fondo y galería)
 public/uploads/products/*
 public/uploads/background/*
+public/uploads/videos/*
 !public/uploads/products/.gitkeep
 !public/uploads/background/.gitkeep
+!public/uploads/videos/.gitkeep
 
 .env
 .DS_Store

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Panel de Administración — Catálogo Cosméticos</title>
+  <!--SEO_META-->
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
@@ -15,10 +15,15 @@
 
   <div class="admin-layout" id="adminLayout" hidden>
     <aside class="admin-sidebar">
-      <a href="/" class="brand"><span class="brand-dot"></span> Catálogo</a>
+      <a href="/" class="brand"><span class="brand-name">Killa</span></a>
       <button class="admin-nav-link active" data-section="products">Productos</button>
       <button class="admin-nav-link" data-section="categories">Categorías</button>
+      <button class="admin-nav-link" data-section="videos">Videos</button>
+      <button class="admin-nav-link" data-section="orders">Pedidos</button>
+      <button class="admin-nav-link" data-section="live">En Vivo</button>
+      <button class="admin-nav-link" data-section="reviews">Reseñas</button>
       <button class="admin-nav-link" data-section="appearance">Apariencia / Fondo</button>
+      <button class="admin-nav-link" data-section="settings">Configuración</button>
       <a class="admin-nav-link" href="/" target="_blank" rel="noopener">Ver catálogo público ↗</a>
       <button class="admin-nav-link" id="logoutBtn" style="margin-top: auto;">Cerrar sesión</button>
     </aside>
@@ -121,6 +126,151 @@
         </div>
       </section>
 
+      <!-- ===================== VIDEOS ===================== -->
+      <section id="section-videos" class="admin-section" hidden>
+        <div class="panel">
+          <h2>Nuevo video</h2>
+          <p class="hint">
+            Sube un archivo (se guarda localmente o en Cloudinary según <code>STORAGE_DRIVER</code>) o pega
+            una URL ya alojada (Cloudinary, S3, YouTube, Vimeo...) para no depender del almacenamiento del servidor.
+          </p>
+          <form id="videoForm">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="videoTitle">Título</label>
+                <input type="text" id="videoTitle" required />
+              </div>
+              <div class="field">
+                <label for="videoCategoryId">Categoría</label>
+                <select id="videoCategoryId" required></select>
+              </div>
+              <div class="field">
+                <label for="videoThumbnail">URL de miniatura (opcional)</label>
+                <input type="text" id="videoThumbnail" placeholder="https://..." />
+              </div>
+              <div class="field full">
+                <label for="videoDescription">Descripción</label>
+                <textarea id="videoDescription" rows="2"></textarea>
+              </div>
+              <div class="field">
+                <label for="videoFile">Archivo de video (MP4/WEBM/GIF)</label>
+                <input type="file" id="videoFile" accept="video/mp4,video/webm,image/gif" />
+              </div>
+              <div class="field">
+                <label for="videoUrl">...o URL externa</label>
+                <input type="text" id="videoUrl" placeholder="https://youtube.com/watch?v=..." />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Publicar video</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Videos publicados</h2>
+          <table class="admin-table">
+            <thead>
+              <tr><th>Título</th><th>Categoría</th><th>Likes</th><th>Comentarios</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="videosTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== PEDIDOS ===================== -->
+      <section id="section-orders" class="admin-section" hidden>
+        <div class="panel">
+          <h2>Nuevo pedido</h2>
+          <p class="hint">Genera un enlace de seguimiento único para compartir por WhatsApp con el cliente.</p>
+          <form id="orderForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="orderCustomerName">Nombre del cliente</label>
+                <input type="text" id="orderCustomerName" required />
+              </div>
+              <div class="field">
+                <label for="orderCustomerPhone">Teléfono (opcional)</label>
+                <input type="text" id="orderCustomerPhone" />
+              </div>
+              <div class="field full">
+                <label for="orderItems">Productos (uno por línea: título, cantidad, precio)</label>
+                <textarea id="orderItems" rows="3" placeholder="Sérum de vitamina C, 1, 18.00" required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Crear pedido</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Pedidos</h2>
+          <table class="admin-table">
+            <thead>
+              <tr><th>Cliente</th><th>Código</th><th>Estado</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== EN VIVO ===================== -->
+      <section id="section-live" class="admin-section" hidden>
+        <div class="panel">
+          <h2>Transmisión en vivo</h2>
+          <p class="hint">Pega la URL embebible de tu transmisión (YouTube/Vimeo Live u otro video MP4).</p>
+          <div id="liveStatusTag" class="tag" style="margin-bottom: 0.75rem;"></div>
+          <form id="liveStartForm" class="form-grid">
+            <div class="field">
+              <label for="liveTitleInput">Título</label>
+              <input type="text" id="liveTitleInput" placeholder="Ofertas de la semana" />
+            </div>
+            <div class="field">
+              <label for="liveUrlInput">URL de transmisión</label>
+              <input type="text" id="liveUrlInput" placeholder="https://youtube.com/watch?v=..." />
+            </div>
+            <div class="field full" style="display:flex; gap:0.6rem;">
+              <button type="submit" class="btn btn-primary">Iniciar transmisión</button>
+              <button type="button" class="btn btn-outline" id="liveEndBtn">Finalizar transmisión</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Cupón para el chat</h2>
+          <form id="couponForm" class="form-grid">
+            <div class="field">
+              <label for="couponCode">Código</label>
+              <input type="text" id="couponCode" placeholder="LIVE10" required />
+            </div>
+            <div class="field">
+              <label for="couponDescription">Descripción</label>
+              <input type="text" id="couponDescription" placeholder="10% de descuento" />
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn btn-sage">Enviar cupón al chat</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Chat en vivo</h2>
+          <a class="btn btn-outline btn-sm" href="/live.html" target="_blank" rel="noopener">Abrir vista pública ↗</a>
+        </div>
+      </section>
+
+      <!-- ===================== RESEÑAS ===================== -->
+      <section id="section-reviews" class="admin-section" hidden>
+        <div class="panel">
+          <h2>Calificación general</h2>
+          <p><span class="rating-number" id="adminRatingAverage">—</span> <span class="hint" id="adminRatingCount"></span></p>
+        </div>
+        <div class="panel">
+          <h2>Reseñas de clientes</h2>
+          <table class="admin-table">
+            <thead><tr><th>Cliente</th><th>Calificación</th><th>Comentario</th><th>Acciones</th></tr></thead>
+            <tbody id="reviewsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
       <!-- ===================== APARIENCIA / FONDO ===================== -->
       <section id="section-appearance" class="admin-section" hidden>
         <div class="panel">
@@ -136,15 +286,91 @@
             <button type="button" class="btn btn-outline" id="removeBackgroundBtn">Quitar fondo</button>
           </form>
         </div>
+      </section>
+
+      <!-- ===================== CONFIGURACIÓN ===================== -->
+      <section id="section-settings" class="admin-section" hidden>
+        <div class="panel">
+          <h2>Módulos avanzados</h2>
+          <p class="hint">Apágalos cuando no los uses: un módulo desactivado no carga scripts ni afecta el rendimiento del sitio.</p>
+          <div class="feature-toggle-list" id="featureToggleList"></div>
+        </div>
 
         <div class="panel">
-          <h2>Nombre del sitio</h2>
-          <form id="siteNameForm" style="display:flex; gap:0.6rem; align-items:flex-end; flex-wrap:wrap;">
-            <div class="field" style="margin-bottom:0;">
-              <label for="siteName">Nombre</label>
+          <h2>Identidad y contacto</h2>
+          <form id="generalSettingsForm" class="form-grid">
+            <div class="field">
+              <label for="siteName">Nombre del sitio</label>
               <input type="text" id="siteName" />
             </div>
-            <button type="submit" class="btn btn-primary">Guardar</button>
+            <div class="field">
+              <label for="tagline">Eslogan</label>
+              <input type="text" id="tagline" placeholder="Skincare Coreano" />
+            </div>
+            <div class="field full">
+              <label for="officeAddress">Dirección física de la oficina/tienda</label>
+              <input type="text" id="officeAddress" />
+            </div>
+            <div class="field">
+              <label for="whatsappPhone">Teléfono de WhatsApp (con código de país)</label>
+              <input type="text" id="whatsappPhone" placeholder="51932414965" />
+            </div>
+            <div class="field full">
+              <label for="whatsappTemplate">Mensaje predeterminado (usa <code>{{referencia}}</code>)</label>
+              <input type="text" id="whatsappTemplate" />
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn btn-primary">Guardar identidad y contacto</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Términos y Condiciones</h2>
+          <p class="hint">Cambiar el texto sube la versión: todos los usuarios deberán volver a aceptarlos.</p>
+          <form id="termsForm">
+            <div class="field">
+              <textarea id="termsContent" rows="6"></textarea>
+            </div>
+            <span class="hint" id="termsVersionTag"></span>
+            <button type="submit" class="btn btn-primary" style="margin-top:0.6rem;">Guardar Términos y Condiciones</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>SEO y previsualización de enlaces</h2>
+          <form id="seoForm" class="form-grid">
+            <div class="field full">
+              <label for="seoDescription">Descripción (meta description / Open Graph)</label>
+              <textarea id="seoDescription" rows="2"></textarea>
+            </div>
+            <div class="field">
+              <label for="seoKeywords">Palabras clave</label>
+              <input type="text" id="seoKeywords" />
+            </div>
+            <div class="field">
+              <label for="seoOgImage">Imagen de previsualización (URL)</label>
+              <input type="text" id="seoOgImage" />
+            </div>
+            <div class="field">
+              <label for="gaId">ID de Google Analytics (opcional)</label>
+              <input type="text" id="gaId" placeholder="G-XXXXXXXXXX" />
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn btn-primary">Guardar SEO y analítica</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Campos personalizados</h2>
+          <p class="hint">Agrega cualquier dato adicional (horario, redes sociales, políticas de envío...) sin tocar código.</p>
+          <div id="customFieldsList"></div>
+          <form id="customFieldForm" class="custom-field-row">
+            <input type="text" id="customFieldKey" placeholder="clave (ej. horario)" required />
+            <input type="text" id="customFieldLabel" placeholder="Etiqueta visible" required />
+            <input type="text" id="customFieldValue" placeholder="Valor" />
+            <button type="submit" class="btn btn-sage btn-sm">Agregar</button>
           </form>
         </div>
       </section>
@@ -152,6 +378,7 @@
   </div>
 
   <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
   <script src="/js/admin.js"></script>
 </body>
 </html>
