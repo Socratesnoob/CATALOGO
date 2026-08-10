@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Imagen de producto pendiente">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbeee9"/>
+      <stop offset="100%" stop-color="#f3e0e6"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <g fill="none" stroke="#c98a7d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <rect x="140" y="120" width="120" height="170" rx="14"/>
+    <path d="M170 120 v-24 a30 30 0 0 1 60 0 v24"/>
+    <line x1="140" y1="175" x2="260" y2="175"/>
+  </g>
+  <text x="50%" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#a8685c">
+    Imagen del producto
+  </text>
+</svg>

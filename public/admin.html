@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel de Administración — Catálogo Cosméticos</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <!-- Se muestra mientras se verifica la sesión, o si el usuario no es admin -->
+  <div id="gate" class="gate-message">
+    <p>Verificando acceso…</p>
+  </div>
+
+  <div class="admin-layout" id="adminLayout" hidden>
+    <aside class="admin-sidebar">
+      <a href="/" class="brand"><span class="brand-dot"></span> Catálogo</a>
+      <button class="admin-nav-link active" data-section="products">Productos</button>
+      <button class="admin-nav-link" data-section="categories">Categorías</button>
+      <button class="admin-nav-link" data-section="appearance">Apariencia / Fondo</button>
+      <a class="admin-nav-link" href="/" target="_blank" rel="noopener">Ver catálogo público ↗</a>
+      <button class="admin-nav-link" id="logoutBtn" style="margin-top: auto;">Cerrar sesión</button>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1 id="sectionTitle">Productos</h1>
+        <span class="tag" id="adminUserTag"></span>
+      </div>
+
+      <!-- ===================== PRODUCTOS ===================== -->
+      <section id="section-products" class="admin-section">
+        <div class="panel">
+          <h2>Nuevo producto</h2>
+          <form id="productForm">
+            <input type="hidden" id="productId" />
+            <div class="form-grid">
+              <div class="field full">
+                <label for="title">Título</label>
+                <input type="text" id="title" required />
+              </div>
+              <div class="field">
+                <label for="categoryId">Categoría</label>
+                <select id="categoryId" required></select>
+              </div>
+              <div class="field">
+                <label for="price">Precio</label>
+                <input type="number" id="price" min="0" step="0.01" required />
+              </div>
+              <div class="field">
+                <label for="currency">Moneda</label>
+                <input type="text" id="currency" value="USD" maxlength="6" />
+              </div>
+              <div class="field">
+                <label for="stockStatus">Estado de stock</label>
+                <select id="stockStatus">
+                  <option value="in_stock">En stock</option>
+                  <option value="low_stock">Pocas unidades</option>
+                  <option value="out_of_stock">Agotado</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="description">Descripción</label>
+                <textarea id="description" rows="3"></textarea>
+              </div>
+              <div class="field full">
+                <label for="media">Imágenes / video del producto</label>
+                <input type="file" id="media" accept="image/*,video/mp4,video/webm" multiple />
+                <span class="hint">JPG, PNG, WEBP, GIF o video MP4/WEBM. Hasta 6 archivos, 25MB c/u.</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:0.6rem; margin-top: 0.5rem;">
+              <button type="submit" class="btn btn-primary" id="productSubmitBtn">Guardar producto</button>
+              <button type="button" class="btn btn-ghost" id="productCancelBtn" hidden>Cancelar edición</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Catálogo actual</h2>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Título</th>
+                  <th>Categoría</th>
+                  <th>Precio</th>
+                  <th>Stock</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CATEGORÍAS ===================== -->
+      <section id="section-categories" class="admin-section" hidden>
+        <div class="panel">
+          <h2>Nueva categoría</h2>
+          <form id="categoryForm" style="display:flex; gap:0.6rem; align-items:flex-end; flex-wrap:wrap;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="categoryName">Nombre</label>
+              <input type="text" id="categoryName" required placeholder="Ej. Perfumería" />
+            </div>
+            <button type="submit" class="btn btn-primary">Agregar</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Categorías existentes</h2>
+          <table class="admin-table">
+            <thead>
+              <tr><th>Nombre</th><th>Slug</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="categoriesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== APARIENCIA / FONDO ===================== -->
+      <section id="section-appearance" class="admin-section" hidden>
+        <div class="panel">
+          <h2>Fondo dinámico</h2>
+          <p class="hint">
+            Sube un video en bucle (MP4/WEBM) o un GIF animado liviano para usar como fondo de pantalla
+            en el catálogo público y las pantallas de acceso.
+          </p>
+          <div id="currentBackgroundPreview" style="margin: 1rem 0; max-width: 320px;"></div>
+          <form id="backgroundForm" style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+            <input type="file" id="backgroundFile" accept="image/gif,image/jpeg,image/png,image/webp,video/mp4,video/webm" required />
+            <button type="submit" class="btn btn-primary">Subir fondo</button>
+            <button type="button" class="btn btn-outline" id="removeBackgroundBtn">Quitar fondo</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Nombre del sitio</h2>
+          <form id="siteNameForm" style="display:flex; gap:0.6rem; align-items:flex-end; flex-wrap:wrap;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="siteName">Nombre</label>
+              <input type="text" id="siteName" />
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
