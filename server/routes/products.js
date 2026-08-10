@@ -1,23 +1,10 @@
 const express = require('express');
-const path = require('path');
-const fs = require('fs');
 const multer = require('multer');
 const { readDb, writeDb, nextId } = require('../db');
 const { requireAdmin } = require('../middleware/auth');
+const storage = require('../lib/storage');
 
 const router = express.Router();
-
-const UPLOAD_DIR = path.join(__dirname, '..', '..', 'public', 'uploads', 'products');
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, UPLOAD_DIR),
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase();
-    const safeName = `${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`;
-    cb(null, safeName);
-  }
-});
 
 const ALLOWED_TYPES = new Set([
   'image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml',
@@ -25,7 +12,7 @@ const ALLOWED_TYPES = new Set([
 ]);
 
 const upload = multer({
-  storage,
+  storage: storage.buildMulterStorage('products'),
   limits: { fileSize: 25 * 1024 * 1024 }, // 25MB
   fileFilter: (req, file, cb) => {
     if (!ALLOWED_TYPES.has(file.mimetype)) {
@@ -86,70 +73,72 @@ router.get('/:id', (req, res) => {
 
 // Alta de producto — solo administrador. Los campos de texto/precio van en el body,
 // y opcionalmente hasta 6 archivos de imagen/video en el campo "media".
-router.post('/', requireAdmin, upload.array('media', 6), (req, res) => {
-  const { title, description, categoryId, price, currency, stockStatus } = req.body || {};
+router.post('/', requireAdmin, upload.array('media', 6), async (req, res, next) => {
+  try {
+    const { title, description, categoryId, price, currency, stockStatus } = req.body || {};
 
-  if (!title || !title.trim()) {
-    return res.status(400).json({ error: 'El título del producto es obligatorio.' });
+    if (!title || !title.trim()) {
+      return res.status(400).json({ error: 'El título del producto es obligatorio.' });
+    }
+    const db = readDb();
+    const catId = Number(categoryId);
+    if (!db.categories.some((c) => c.id === catId)) {
+      return res.status(400).json({ error: 'Categoría inválida.' });
+    }
+    const status = VALID_STOCK_STATUS.has(stockStatus) ? stockStatus : 'in_stock';
+
+    const media = await storage.finalizeUploads(req.files, 'products');
+
+    const product = {
+      id: nextId(db.products),
+      title: title.trim(),
+      description: (description || '').trim(),
+      categoryId: catId,
+      price: Number(price) || 0,
+      currency: (currency || 'USD').trim(),
+      stockStatus: status,
+      media: media.length ? media : [{ type: 'image', url: '/img/placeholder-product.svg' }],
+      createdAt: new Date().toISOString()
+    };
+    db.products.push(product);
+    writeDb(db);
+    res.status(201).json({ product });
+  } catch (err) {
+    next(err);
   }
-  const db = readDb();
-  const catId = Number(categoryId);
-  if (!db.categories.some((c) => c.id === catId)) {
-    return res.status(400).json({ error: 'Categoría inválida.' });
-  }
-  const status = VALID_STOCK_STATUS.has(stockStatus) ? stockStatus : 'in_stock';
-
-  const media = (req.files || []).map((f) => ({
-    type: f.mimetype.startsWith('video') ? 'video' : 'image',
-    url: `/uploads/products/${f.filename}`
-  }));
-
-  const product = {
-    id: nextId(db.products),
-    title: title.trim(),
-    description: (description || '').trim(),
-    categoryId: catId,
-    price: Number(price) || 0,
-    currency: (currency || 'USD').trim(),
-    stockStatus: status,
-    media: media.length ? media : [{ type: 'image', url: '/img/placeholder-product.svg' }],
-    createdAt: new Date().toISOString()
-  };
-  db.products.push(product);
-  writeDb(db);
-  res.status(201).json({ product });
 });
 
 // Edición de producto — solo administrador. Los medios nuevos se agregan a los existentes;
 // para reemplazar por completo, el admin puede borrar el producto y crearlo de nuevo (prototipo).
-router.put('/:id', requireAdmin, upload.array('media', 6), (req, res) => {
-  const id = Number(req.params.id);
-  const db = readDb();
-  const product = db.products.find((p) => p.id === id);
-  if (!product) return res.status(404).json({ error: 'Producto no encontrado.' });
+router.put('/:id', requireAdmin, upload.array('media', 6), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const db = readDb();
+    const product = db.products.find((p) => p.id === id);
+    if (!product) return res.status(404).json({ error: 'Producto no encontrado.' });
 
-  const { title, description, categoryId, price, currency, stockStatus } = req.body || {};
+    const { title, description, categoryId, price, currency, stockStatus } = req.body || {};
 
-  if (title && title.trim()) product.title = title.trim();
-  if (description !== undefined) product.description = description.trim();
-  if (categoryId !== undefined) {
-    const catId = Number(categoryId);
-    if (db.categories.some((c) => c.id === catId)) product.categoryId = catId;
+    if (title && title.trim()) product.title = title.trim();
+    if (description !== undefined) product.description = description.trim();
+    if (categoryId !== undefined) {
+      const catId = Number(categoryId);
+      if (db.categories.some((c) => c.id === catId)) product.categoryId = catId;
+    }
+    if (price !== undefined && price !== '') product.price = Number(price);
+    if (currency && currency.trim()) product.currency = currency.trim();
+    if (VALID_STOCK_STATUS.has(stockStatus)) product.stockStatus = stockStatus;
+
+    const newMedia = await storage.finalizeUploads(req.files, 'products');
+    if (newMedia.length) {
+      product.media = [...(product.media || []), ...newMedia];
+    }
+
+    writeDb(db);
+    res.json({ product });
+  } catch (err) {
+    next(err);
   }
-  if (price !== undefined && price !== '') product.price = Number(price);
-  if (currency && currency.trim()) product.currency = currency.trim();
-  if (VALID_STOCK_STATUS.has(stockStatus)) product.stockStatus = stockStatus;
-
-  const newMedia = (req.files || []).map((f) => ({
-    type: f.mimetype.startsWith('video') ? 'video' : 'image',
-    url: `/uploads/products/${f.filename}`
-  }));
-  if (newMedia.length) {
-    product.media = [...(product.media || []), ...newMedia];
-  }
-
-  writeDb(db);
-  res.json({ product });
 });
 
 router.delete('/:id', requireAdmin, (req, res) => {

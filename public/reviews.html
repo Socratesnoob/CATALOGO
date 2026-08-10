@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!--SEO_META-->
+  <link rel="stylesheet" href="/css/styles.css" />
+  <!--ANALYTICS-->
+</head>
+<body>
+  <div class="dynamic-background" id="dynamicBackground" data-empty="true"></div>
+
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-name" id="brandName">Killa</span>
+      <span class="brand-tagline" id="brandTagline">Skincare Coreano</span>
+    </a>
+    <nav class="site-nav" id="siteNav"></nav>
+    <div class="header-actions" id="headerActions"></div>
+  </header>
+
+  <section class="page-hero on-background">
+    <h1>Reseñas</h1>
+    <p>Calificaciones de nuestros clientes sobre su experiencia de compra y el sitio.</p>
+  </section>
+
+  <main class="container" style="max-width: 720px;">
+    <div class="rating-summary">
+      <span class="rating-number" id="ratingAverage">—</span>
+      <div>
+        <div class="star-row" id="ratingStars"></div>
+        <span class="hint" id="ratingCount"></span>
+      </div>
+    </div>
+
+    <div class="panel" id="reviewFormPanel" hidden>
+      <h2>Deja tu calificación</h2>
+      <div id="starInputWrap"></div>
+      <form id="reviewForm" style="margin-top: 0.75rem;">
+        <div class="field">
+          <label for="reviewComment">Comentario (opcional)</label>
+          <textarea id="reviewComment" rows="3" maxlength="600"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar reseña</button>
+      </form>
+    </div>
+    <p class="hint" id="loginPrompt" hidden><a href="/login.html">Inicia sesión</a> para dejar tu reseña.</p>
+
+    <div id="reviewList"></div>
+  </main>
+
+  <p class="copyright-footer" id="copyrightFooter"></p>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/reviews.js"></script>
+</body>
+</html>

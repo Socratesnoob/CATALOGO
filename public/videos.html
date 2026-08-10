@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!--SEO_META-->
+  <link rel="stylesheet" href="/css/styles.css" />
+  <!--ANALYTICS-->
+</head>
+<body>
+  <div class="dynamic-background" id="dynamicBackground" data-empty="true"></div>
+
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-name" id="brandName">Killa</span>
+      <span class="brand-tagline" id="brandTagline">Skincare Coreano</span>
+    </a>
+    <nav class="site-nav" id="siteNav"></nav>
+    <div class="header-actions" id="headerActions"></div>
+  </header>
+
+  <section class="page-hero on-background">
+    <h1>Videos</h1>
+    <p>Tutoriales y contenido por categoría. Da "Me gusta" y comenta iniciando sesión.</p>
+  </section>
+
+  <main class="container">
+    <div class="category-strip" id="categoryStrip">
+      <button class="category-chip active" data-category="">Todas</button>
+    </div>
+
+    <div id="moduleOffState" class="empty-state" hidden>
+      El módulo de videos está desactivado actualmente. Vuelve pronto.
+    </div>
+
+    <div id="videoGrid" class="video-grid"></div>
+    <div id="emptyState" class="empty-state" hidden>Todavía no hay videos en esta categoría.</div>
+  </main>
+
+  <p class="copyright-footer" id="copyrightFooter"></p>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/videos.js"></script>
+</body>
+</html>

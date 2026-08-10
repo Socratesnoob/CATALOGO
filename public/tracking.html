@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!--SEO_META-->
+  <link rel="stylesheet" href="/css/styles.css" />
+  <!--ANALYTICS-->
+</head>
+<body>
+  <div class="dynamic-background" id="dynamicBackground" data-empty="true"></div>
+
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-name" id="brandName">Killa</span>
+      <span class="brand-tagline" id="brandTagline">Skincare Coreano</span>
+    </a>
+    <nav class="site-nav" id="siteNav"></nav>
+    <div class="header-actions" id="headerActions"></div>
+  </header>
+
+  <section class="page-hero on-background">
+    <h1>Rastrear pedido</h1>
+    <p>Consulta el estado de tu pedido con el código que te compartimos.</p>
+  </section>
+
+  <main class="container" style="max-width: 560px;">
+    <div id="moduleOffState" class="empty-state" hidden>
+      El rastreo de pedidos está desactivado actualmente.
+    </div>
+
+    <form id="lookupForm" class="filters-bar" style="justify-content:center;">
+      <div class="field grow">
+        <label for="codeInput">Código de seguimiento</label>
+        <input type="text" id="codeInput" placeholder="Ej. a1b2c3d4e5" required />
+      </div>
+      <button type="submit" class="btn btn-primary">Consultar</button>
+    </form>
+
+    <div id="orderResult" class="panel" hidden>
+      <h2 id="orderTitle"></h2>
+      <p class="hint" id="orderItems"></p>
+      <div class="tracking-timeline" id="timeline"></div>
+    </div>
+    <div id="notFound" class="empty-state" hidden>No existe ningún pedido con ese código de seguimiento.</div>
+  </main>
+
+  <p class="copyright-footer" id="copyrightFooter"></p>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/tracking.js"></script>
+</body>
+</html>

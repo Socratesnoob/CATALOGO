@@ -3,21 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Catálogo Cosméticos — Importación</title>
+  <!--SEO_META-->
   <link rel="stylesheet" href="/css/styles.css" />
+  <!--ANALYTICS-->
 </head>
 <body>
   <div class="dynamic-background" id="dynamicBackground" data-empty="true"></div>
 
   <header class="site-header">
-    <a href="/" class="brand"><span class="brand-dot"></span> Catálogo Cosméticos</a>
+    <a href="/" class="brand">
+      <span class="brand-name" id="brandName">Killa</span>
+      <span class="brand-tagline" id="brandTagline">Skincare Coreano</span>
+    </a>
+    <nav class="site-nav" id="siteNav"></nav>
     <div class="header-actions" id="headerActions">
       <!-- Rellenado por catalog.js según el estado de sesión -->
     </div>
   </header>
 
   <section class="page-hero on-background" id="pageHero">
-    <h1>Maquillaje, skincare y cremas de importación</h1>
+    <h1>Skincare y cosméticos coreanos</h1>
     <p>Explora el catálogo, filtra por categoría o precio. Vista de solo lectura — inicia sesión para guardar tus favoritos.</p>
   </section>
 
@@ -53,9 +58,15 @@
     <div id="emptyState" class="empty-state" hidden>No se encontraron productos con esos filtros.</div>
   </main>
 
+  <section class="container" style="max-width: 480px;">
+    <div id="contactStrip" class="contact-strip"></div>
+  </section>
+
   <p class="footer-note">Prototipo de catálogo — los precios y el stock son datos de ejemplo (placeholder).</p>
+  <p class="copyright-footer" id="copyrightFooter"></p>
 
   <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
   <script src="/js/catalog.js"></script>
 </body>
 </html>
