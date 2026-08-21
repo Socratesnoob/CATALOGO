@@ -52,7 +52,18 @@
       "GRAL-SRC-00014",
       "GRAL-SRC-00015",
       "GRAL-SRC-00016",
-      "GRAL-SRC-00017"
+      "GRAL-SRC-00017",
+      "GRAL-SRC-00018",
+      "GRAL-SRC-00019",
+      "GRAL-SRC-00020",
+      "GRAL-SRC-00021"
+    ],
+    "JS": [
+      "JS-CMP-00001",
+      "JS-CON-00001",
+      "JS-CON-00002",
+      "JS-ERR-00001",
+      "JS-TEC-00001"
     ],
     "HTML": [
       "HTML-CON-00001",
@@ -66,9 +77,6 @@
     ],
     "MANUAL": [
       "MANUAL-DEC-00001"
-    ],
-    "JS": [
-      "JS-ERR-00001"
     ],
     "VSC": [
       "VSC-SHT-00001"

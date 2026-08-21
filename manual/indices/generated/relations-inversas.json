@@ -143,6 +143,20 @@
         "target": "GIT-PRB-00001"
       }
     ],
+    "JS-TEC-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "JS-CMP-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "JS-CON-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "JS-CON-00002"
+      }
+    ],
     "CSS-TEC-00001": [
       {
         "type": "contiene",
@@ -279,6 +293,18 @@
       {
         "type": "solucionado_por",
         "target": "GIT-PRC-00001"
+      }
+    ],
+    "JS-CON-00001": [
+      {
+        "type": "pertenece_a",
+        "target": "JS-TEC-00001"
+      }
+    ],
+    "JS-ERR-00001": [
+      {
+        "type": "pertenece_a",
+        "target": "JS-TEC-00001"
       }
     ],
     "CSS-CON-00002": [

@@ -3,6 +3,7 @@
  -->
 
 - **.gitignore** (`GIT-CON-00003`, CONCEPT)
+- **== vs ===** (`JS-CMP-00001`, COMPARISON)
 - **Área de preparación** (`GIT-CON-00002`, CONCEPT)
 - **Arquitectura física del Manual Maestro** (`MANUAL-DEC-00001`, DECISION)
 - **Atributos HTML** (`HTML-CON-00003`, CONCEPT)
@@ -22,6 +23,7 @@
 - **Estructura básica de un documento HTML** (`HTML-CON-00004`, CONCEPT)
 - **etiqueta** (`HTML-VOC-00001`, VOCABULARY)
 - **Flexbox** (`CSS-CON-00001`, CONCEPT)
+- **Función (declaración)** (`JS-CON-00002`, CONCEPT)
 - **Git** (`GIT-TEC-00001`, TECHNOLOGY)
 - **git add** (`GIT-CMD-00004`, COMMAND)
 - **git branch** (`GIT-CMD-00008`, COMMAND)
@@ -35,6 +37,7 @@
 - **git status** (`GIT-CMD-00003`, COMMAND)
 - **Git vs GitHub** (`GRAL-CMP-00001`, COMPARISON)
 - **HTML** (`HTML-TEC-00001`, TECHNOLOGY)
+- **JavaScript** (`JS-TEC-00001`, TECHNOLOGY)
 - **Modelo de caja** (`CSS-CON-00003`, CONCEPT)
 - **No puedo centrar un elemento con CSS** (`CSS-PRB-00001`, PROBLEM)
 - **Quick Open** (`VSC-SHT-00001`, SHORTCUT)
@@ -43,3 +46,4 @@
 - **Repositorio** (`GIT-CON-00001`, CONCEPT)
 - **Selectores CSS** (`CSS-CON-00002`, CONCEPT)
 - **Uncaught TypeError: Cannot read properties of undefined (reading 'X')** (`JS-ERR-00001`, ERROR)
+- **Variables (var, let, const)** (`JS-CON-00001`, CONCEPT)

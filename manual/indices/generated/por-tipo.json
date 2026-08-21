@@ -15,7 +15,8 @@
     "COMPARISON": [
       "CSS-CMP-00002",
       "GIT-CMP-00002",
-      "GRAL-CMP-00001"
+      "GRAL-CMP-00001",
+      "JS-CMP-00001"
     ],
     "CONCEPT": [
       "CSS-CON-00001",
@@ -29,7 +30,9 @@
       "HTML-CON-00002",
       "HTML-CON-00003",
       "HTML-CON-00004",
-      "HTML-CON-00005"
+      "HTML-CON-00005",
+      "JS-CON-00001",
+      "JS-CON-00002"
     ],
     "DECISION": [
       "MANUAL-DEC-00001"
@@ -69,12 +72,17 @@
       "GRAL-SRC-00014",
       "GRAL-SRC-00015",
       "GRAL-SRC-00016",
-      "GRAL-SRC-00017"
+      "GRAL-SRC-00017",
+      "GRAL-SRC-00018",
+      "GRAL-SRC-00019",
+      "GRAL-SRC-00020",
+      "GRAL-SRC-00021"
     ],
     "TECHNOLOGY": [
       "CSS-TEC-00001",
       "GIT-TEC-00001",
-      "HTML-TEC-00001"
+      "HTML-TEC-00001",
+      "JS-TEC-00001"
     ],
     "VOCABULARY": [
       "CSS-VOC-00001",
