@@ -22,6 +22,17 @@
       "GIT-VOC-00002",
       "GIT-VOC-00003"
     ],
+    "CSS": [
+      "CSS-CMP-00002",
+      "CSS-CON-00001",
+      "CSS-CON-00002",
+      "CSS-CON-00003",
+      "CSS-CON-00004",
+      "CSS-PRB-00001",
+      "CSS-PRC-00001",
+      "CSS-TEC-00001",
+      "CSS-VOC-00001"
+    ],
     "GRAL": [
       "GRAL-CMP-00001",
       "GRAL-OBJ-00001",
@@ -38,13 +49,10 @@
       "GRAL-SRC-00011",
       "GRAL-SRC-00012",
       "GRAL-SRC-00013",
-      "GRAL-SRC-00014"
-    ],
-    "CSS": [
-      "CSS-CON-00001",
-      "CSS-PRB-00001",
-      "CSS-PRC-00001",
-      "CSS-TEC-00001"
+      "GRAL-SRC-00014",
+      "GRAL-SRC-00015",
+      "GRAL-SRC-00016",
+      "GRAL-SRC-00017"
     ],
     "HTML": [
       "HTML-CON-00001",

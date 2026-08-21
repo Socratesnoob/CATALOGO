@@ -115,6 +115,24 @@
         "target": "GIT-CMD-00008"
       }
     ],
+    "CSS-CON-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "CSS-CMP-00002"
+      },
+      {
+        "type": "relacionado_con",
+        "target": "CSS-CON-00003"
+      },
+      {
+        "type": "relacionado_con",
+        "target": "CSS-PRB-00001"
+      },
+      {
+        "type": "pertenece_a",
+        "target": "CSS-TEC-00001"
+      }
+    ],
     "GIT-CMD-00006": [
       {
         "type": "relacionado_con",
@@ -131,6 +149,18 @@
         "target": "CSS-CON-00001"
       },
       {
+        "type": "contiene",
+        "target": "CSS-CON-00002"
+      },
+      {
+        "type": "contiene",
+        "target": "CSS-CON-00003"
+      },
+      {
+        "type": "contiene",
+        "target": "CSS-CON-00004"
+      },
+      {
         "type": "compatible_con",
         "target": "HTML-TEC-00001"
       }
@@ -143,6 +173,18 @@
       {
         "type": "solucionado_por",
         "target": "CSS-PRC-00001"
+      }
+    ],
+    "CSS-CON-00004": [
+      {
+        "type": "depende_de",
+        "target": "CSS-CON-00002"
+      }
+    ],
+    "CSS-VOC-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "CSS-CON-00002"
       }
     ],
     "GIT-CMD-00003": [
@@ -221,16 +263,6 @@
         "target": "GRAL-OBJ-00001"
       }
     ],
-    "CSS-CON-00001": [
-      {
-        "type": "relacionado_con",
-        "target": "CSS-PRB-00001"
-      },
-      {
-        "type": "pertenece_a",
-        "target": "CSS-TEC-00001"
-      }
-    ],
     "CSS-PRC-00001": [
       {
         "type": "soluciona",
@@ -247,6 +279,12 @@
       {
         "type": "solucionado_por",
         "target": "GIT-PRC-00001"
+      }
+    ],
+    "CSS-CON-00002": [
+      {
+        "type": "relacionado_con",
+        "target": "CSS-VOC-00001"
       }
     ],
     "GIT-CMD-00008": [

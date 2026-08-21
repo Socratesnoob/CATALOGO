@@ -48,3 +48,11 @@
 {"id":"HTML-CON-00005","type":"CONCEPT","domain":"HTML","created_at":"2026-08-21","status":"ACTIVO"}
 {"id":"HTML-VOC-00001","type":"VOCABULARY","domain":"HTML","created_at":"2026-08-21","status":"ACTIVO"}
 {"id":"HTML-PRC-00001","type":"PROCEDURE","domain":"HTML","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"GRAL-SRC-00015","type":"SOURCE","domain":"GRAL","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"GRAL-SRC-00016","type":"SOURCE","domain":"GRAL","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"GRAL-SRC-00017","type":"SOURCE","domain":"GRAL","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"CSS-CON-00002","type":"CONCEPT","domain":"CSS","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"CSS-CON-00003","type":"CONCEPT","domain":"CSS","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"CSS-CON-00004","type":"CONCEPT","domain":"CSS","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"CSS-VOC-00001","type":"VOCABULARY","domain":"CSS","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"CSS-CMP-00002","type":"COMPARISON","domain":"CSS","created_at":"2026-08-21","status":"ACTIVO"}

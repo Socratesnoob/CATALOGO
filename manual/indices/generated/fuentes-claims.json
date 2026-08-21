@@ -22,8 +22,19 @@
       "GIT-CMD-00009#c1"
     ],
     "GRAL-SRC-00001": [
+      "CSS-CMP-00002#c1",
       "CSS-CON-00001#c1",
       "CSS-CON-00001#c2"
+    ],
+    "GRAL-SRC-00015": [
+      "CSS-CON-00002#c1"
+    ],
+    "GRAL-SRC-00016": [
+      "CSS-CON-00003#c1"
+    ],
+    "GRAL-SRC-00017": [
+      "CSS-CON-00004#c1",
+      "CSS-CON-00004#c2"
     ],
     "GRAL-SRC-00008": [
       "HTML-CON-00001#c1",
