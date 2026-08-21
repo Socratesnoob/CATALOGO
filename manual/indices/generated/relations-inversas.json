@@ -7,8 +7,122 @@
         "target": "GIT-CMD-00001"
       },
       {
+        "type": "contiene",
+        "target": "GIT-CMD-00002"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00003"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00004"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00005"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00006"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00007"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00008"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00009"
+      },
+      {
         "type": "relacionado_con",
         "target": "GRAL-CMP-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CON-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CON-00002"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CON-00003"
+      }
+    ],
+    "GIT-CMD-00001": [
+      {
+        "type": "depende_de",
+        "target": "GIT-CMD-00002"
+      },
+      {
+        "type": "depende_de",
+        "target": "GIT-CMD-00004"
+      },
+      {
+        "type": "relacionado_con",
+        "target": "GIT-CON-00002"
+      },
+      {
+        "type": "pertenece_a",
+        "target": "GIT-TEC-00001"
+      },
+      {
+        "type": "relacionado_con",
+        "target": "GIT-VOC-00001"
+      }
+    ],
+    "GIT-CMD-00004": [
+      {
+        "type": "relacionado_con",
+        "target": "GIT-CMD-00003"
+      },
+      {
+        "type": "depende_de",
+        "target": "GIT-CON-00002"
+      }
+    ],
+    "GIT-CON-00002": [
+      {
+        "type": "relacionado_con",
+        "target": "GIT-CMD-00004"
+      }
+    ],
+    "GIT-VOC-00003": [
+      {
+        "type": "relacionado_con",
+        "target": "GIT-CMD-00005"
+      }
+    ],
+    "GIT-CMD-00002": [
+      {
+        "type": "alternativa_a",
+        "target": "GIT-CMD-00007"
+      },
+      {
+        "type": "depende_de",
+        "target": "GIT-CON-00001"
+      }
+    ],
+    "GIT-VOC-00002": [
+      {
+        "type": "relacionado_con",
+        "target": "GIT-CMD-00008"
+      }
+    ],
+    "GIT-CMD-00006": [
+      {
+        "type": "relacionado_con",
+        "target": "GIT-CMP-00002"
+      },
+      {
+        "type": "causa",
+        "target": "GIT-PRB-00001"
       }
     ],
     "CSS-TEC-00001": [
@@ -25,6 +139,12 @@
       {
         "type": "solucionado_por",
         "target": "CSS-PRC-00001"
+      }
+    ],
+    "GIT-CMD-00003": [
+      {
+        "type": "relacionado_con",
+        "target": "GIT-CON-00003"
       }
     ],
     "GRAL-CMP-00001": [
@@ -49,14 +169,28 @@
         "target": "CSS-PRB-00001"
       }
     ],
-    "GIT-CMD-00001": [
+    "GIT-PRC-00001": [
       {
-        "type": "pertenece_a",
-        "target": "GIT-TEC-00001"
-      },
+        "type": "soluciona",
+        "target": "GIT-PRB-00001"
+      }
+    ],
+    "GIT-PRB-00001": [
+      {
+        "type": "solucionado_por",
+        "target": "GIT-PRC-00001"
+      }
+    ],
+    "GIT-CMD-00008": [
       {
         "type": "relacionado_con",
-        "target": "GIT-VOC-00001"
+        "target": "GIT-VOC-00002"
+      }
+    ],
+    "GIT-CMD-00005": [
+      {
+        "type": "relacionado_con",
+        "target": "GIT-VOC-00003"
       }
     ]
   }

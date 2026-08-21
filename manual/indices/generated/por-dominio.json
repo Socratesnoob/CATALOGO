@@ -3,14 +3,35 @@
   "dominios": {
     "GIT": [
       "GIT-CMD-00001",
+      "GIT-CMD-00002",
+      "GIT-CMD-00003",
+      "GIT-CMD-00004",
+      "GIT-CMD-00005",
+      "GIT-CMD-00006",
+      "GIT-CMD-00007",
+      "GIT-CMD-00008",
+      "GIT-CMD-00009",
+      "GIT-CMP-00002",
+      "GIT-CON-00001",
+      "GIT-CON-00002",
+      "GIT-CON-00003",
+      "GIT-PRB-00001",
+      "GIT-PRC-00001",
       "GIT-TEC-00001",
-      "GIT-VOC-00001"
+      "GIT-VOC-00001",
+      "GIT-VOC-00002",
+      "GIT-VOC-00003"
     ],
     "GRAL": [
       "GRAL-CMP-00001",
       "GRAL-OBJ-00001",
       "GRAL-SRC-00001",
-      "GRAL-SRC-00002"
+      "GRAL-SRC-00002",
+      "GRAL-SRC-00003",
+      "GRAL-SRC-00004",
+      "GRAL-SRC-00005",
+      "GRAL-SRC-00006",
+      "GRAL-SRC-00007"
     ],
     "CSS": [
       "CSS-CON-00001",

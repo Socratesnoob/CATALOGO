@@ -4,6 +4,23 @@
     "GRAL-SRC-00002": [
       "GIT-CMD-00001#c1"
     ],
+    "GRAL-SRC-00003": [
+      "GIT-CMD-00002#c1"
+    ],
+    "GRAL-SRC-00004": [
+      "GIT-CMD-00003#c1"
+    ],
+    "GRAL-SRC-00005": [
+      "GIT-CMD-00004#c1",
+      "GIT-CON-00002#c1"
+    ],
+    "GRAL-SRC-00006": [
+      "GIT-CMD-00008#c1",
+      "GIT-VOC-00002#c1"
+    ],
+    "GRAL-SRC-00007": [
+      "GIT-CMD-00009#c1"
+    ],
     "GRAL-SRC-00001": [
       "CSS-CON-00001#c1",
       "CSS-CON-00001#c2"
