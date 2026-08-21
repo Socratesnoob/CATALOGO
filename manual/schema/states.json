@@ -1,0 +1,21 @@
+{
+  "lifecycle_status": {
+    "chain": ["PROPUESTO", "INVESTIGANDO", "ESTRUCTURADO", "REDACTADO", "VERIFICADO", "APROBADO", "PUBLICADO"],
+    "side_states": ["RECHAZADO", "ARCHIVADO", "DEPRECATED", "VERIFICACION_VENCIDA"],
+    "visible_by_default": ["PUBLICADO"]
+  },
+  "claim_confiabilidad": ["VERIFICADO", "REQUIERE_CONTEXTO", "REQUIERE_VERIFICACION", "VERIFICACION_VENCIDA", "NO_UTILIZAR"],
+  "claim_kind": ["HECHO", "ESTANDAR", "PRACTICA", "RECOMENDACION", "OPINION", "INFERENCIA"],
+  "claim_kind_incompatible_with_verificado": ["OPINION", "INFERENCIA"],
+  "evidence_method": ["fetch_directo", "busqueda_snippet", "conocimiento_general_pendiente_de_verificacion"],
+  "evidence_method_incompatible_with_verificado": ["conocimiento_general_pendiente_de_verificacion"],
+  "volatilidad": {
+    "BAJA": { "review_months": 24 },
+    "MEDIA": { "review_months": 12 },
+    "ALTA": { "review_months": 6 },
+    "MUY_ALTA": { "review_months": 1 }
+  },
+  "source_estado": ["ACTIVA", "CADUCADA", "INACCESIBLE"],
+  "source_autoridad": ["primaria", "secundaria"],
+  "contradiction_kind": ["CONTRADICCION_REAL", "DIFERENCIA_POR_VERSION", "DIFERENCIA_POR_PLATAFORMA", "DIFERENCIA_POR_CONFIGURACION", "DIFERENCIA_POR_CONTEXTO", "DIFERENCIA_POR_IMPLEMENTACION"]
+}

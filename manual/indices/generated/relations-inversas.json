@@ -1,0 +1,387 @@
+{
+  "_generado": "GENERADO AUTOMÁTICAMENTE por manual/tools/validate.mjs el 2026-08-21. NO EDITAR A MANO.\nRelaciones inversas derivadas — no mantener a mano la dirección opuesta.\n",
+  "inversas": {
+    "GIT-TEC-00001": [
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00002"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00003"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00004"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00005"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00006"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00007"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00008"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00009"
+      },
+      {
+        "type": "relacionado_con",
+        "target": "GRAL-CMP-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CON-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CON-00002"
+      },
+      {
+        "type": "contiene",
+        "target": "GIT-CON-00003"
+      }
+    ],
+    "GIT-CMD-00001": [
+      {
+        "type": "depende_de",
+        "target": "GIT-CMD-00002"
+      },
+      {
+        "type": "depende_de",
+        "target": "GIT-CMD-00004"
+      },
+      {
+        "type": "relacionado_con",
+        "target": "GIT-CON-00002"
+      },
+      {
+        "type": "pertenece_a",
+        "target": "GIT-TEC-00001"
+      },
+      {
+        "type": "relacionado_con",
+        "target": "GIT-VOC-00001"
+      }
+    ],
+    "GIT-CMD-00004": [
+      {
+        "type": "relacionado_con",
+        "target": "GIT-CMD-00003"
+      },
+      {
+        "type": "depende_de",
+        "target": "GIT-CON-00002"
+      }
+    ],
+    "GIT-CON-00002": [
+      {
+        "type": "relacionado_con",
+        "target": "GIT-CMD-00004"
+      }
+    ],
+    "GIT-VOC-00003": [
+      {
+        "type": "relacionado_con",
+        "target": "GIT-CMD-00005"
+      }
+    ],
+    "GIT-CMD-00002": [
+      {
+        "type": "alternativa_a",
+        "target": "GIT-CMD-00007"
+      },
+      {
+        "type": "depende_de",
+        "target": "GIT-CON-00001"
+      }
+    ],
+    "GIT-VOC-00002": [
+      {
+        "type": "relacionado_con",
+        "target": "GIT-CMD-00008"
+      }
+    ],
+    "SQL-TEC-00001": [
+      {
+        "type": "contiene",
+        "target": "SQL-CMD-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "SQL-CON-00001"
+      }
+    ],
+    "SQL-CON-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "SQL-CMD-00001"
+      }
+    ],
+    "CSS-CON-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "CSS-CMP-00002"
+      },
+      {
+        "type": "relacionado_con",
+        "target": "CSS-CON-00003"
+      },
+      {
+        "type": "relacionado_con",
+        "target": "CSS-PRB-00001"
+      },
+      {
+        "type": "pertenece_a",
+        "target": "CSS-TEC-00001"
+      }
+    ],
+    "GIT-CMD-00006": [
+      {
+        "type": "relacionado_con",
+        "target": "GIT-CMP-00002"
+      },
+      {
+        "type": "causa",
+        "target": "GIT-PRB-00001"
+      }
+    ],
+    "JS-TEC-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "JS-CMP-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "JS-CON-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "JS-CON-00002"
+      },
+      {
+        "type": "alternativa_a",
+        "target": "PY-TEC-00001"
+      }
+    ],
+    "PY-TEC-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "PY-CMP-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "PY-CON-00001"
+      }
+    ],
+    "CSS-TEC-00001": [
+      {
+        "type": "contiene",
+        "target": "CSS-CON-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "CSS-CON-00002"
+      },
+      {
+        "type": "contiene",
+        "target": "CSS-CON-00003"
+      },
+      {
+        "type": "contiene",
+        "target": "CSS-CON-00004"
+      },
+      {
+        "type": "compatible_con",
+        "target": "HTML-TEC-00001"
+      }
+    ],
+    "CSS-PRB-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "CSS-CON-00001"
+      },
+      {
+        "type": "solucionado_por",
+        "target": "CSS-PRC-00001"
+      }
+    ],
+    "CSS-CON-00004": [
+      {
+        "type": "depende_de",
+        "target": "CSS-CON-00002"
+      }
+    ],
+    "CSS-VOC-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "CSS-CON-00002"
+      }
+    ],
+    "GIT-CMD-00003": [
+      {
+        "type": "relacionado_con",
+        "target": "GIT-CON-00003"
+      }
+    ],
+    "GRAL-OBJ-00001": [
+      {
+        "type": "depende_de",
+        "target": "GRAL-CON-00001"
+      }
+    ],
+    "HTML-TEC-00001": [
+      {
+        "type": "contiene",
+        "target": "HTML-CON-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "HTML-CON-00002"
+      },
+      {
+        "type": "contiene",
+        "target": "HTML-CON-00003"
+      },
+      {
+        "type": "contiene",
+        "target": "HTML-CON-00004"
+      },
+      {
+        "type": "contiene",
+        "target": "HTML-CON-00005"
+      }
+    ],
+    "HTML-VOC-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "HTML-CON-00001"
+      }
+    ],
+    "HTML-CON-00003": [
+      {
+        "type": "relacionado_con",
+        "target": "HTML-CON-00001"
+      }
+    ],
+    "HTML-PRC-00001": [
+      {
+        "type": "depende_de",
+        "target": "HTML-CON-00002"
+      },
+      {
+        "type": "depende_de",
+        "target": "HTML-CON-00004"
+      }
+    ],
+    "HTML-CON-00001": [
+      {
+        "type": "contiene",
+        "target": "HTML-CON-00003"
+      },
+      {
+        "type": "pertenece_a",
+        "target": "HTML-TEC-00001"
+      },
+      {
+        "type": "relacionado_con",
+        "target": "HTML-VOC-00001"
+      }
+    ],
+    "HTML-CON-00002": [
+      {
+        "type": "relacionado_con",
+        "target": "HTML-CON-00004"
+      }
+    ],
+    "JS-CON-00002": [
+      {
+        "type": "compara_con",
+        "target": "PY-CON-00001"
+      }
+    ],
+    "GRAL-CMP-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "GRAL-OBJ-00001"
+      }
+    ],
+    "CSS-PRC-00001": [
+      {
+        "type": "soluciona",
+        "target": "CSS-PRB-00001"
+      }
+    ],
+    "GIT-PRC-00001": [
+      {
+        "type": "soluciona",
+        "target": "GIT-PRB-00001"
+      }
+    ],
+    "GIT-PRB-00001": [
+      {
+        "type": "solucionado_por",
+        "target": "GIT-PRC-00001"
+      }
+    ],
+    "JS-CON-00001": [
+      {
+        "type": "pertenece_a",
+        "target": "JS-TEC-00001"
+      }
+    ],
+    "JS-ERR-00001": [
+      {
+        "type": "pertenece_a",
+        "target": "JS-TEC-00001"
+      }
+    ],
+    "PY-CON-00001": [
+      {
+        "type": "pertenece_a",
+        "target": "PY-TEC-00001"
+      }
+    ],
+    "SQL-CMD-00001": [
+      {
+        "type": "pertenece_a",
+        "target": "SQL-TEC-00001"
+      },
+      {
+        "type": "relacionado_con",
+        "target": "SQL-VOC-00001"
+      }
+    ],
+    "CSS-CON-00002": [
+      {
+        "type": "relacionado_con",
+        "target": "CSS-VOC-00001"
+      }
+    ],
+    "GIT-CMD-00008": [
+      {
+        "type": "relacionado_con",
+        "target": "GIT-VOC-00002"
+      }
+    ],
+    "GIT-CMD-00005": [
+      {
+        "type": "relacionado_con",
+        "target": "GIT-VOC-00003"
+      }
+    ]
+  }
+}

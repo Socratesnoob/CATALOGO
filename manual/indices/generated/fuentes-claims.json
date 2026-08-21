@@ -1,0 +1,96 @@
+{
+  "_generado": "GENERADO AUTOMÁTICAMENTE por manual/tools/validate.mjs el 2026-08-21. NO EDITAR A MANO.\nQué claims cita cada SOURCE — usado para impact analysis.\n",
+  "fuentes": {
+    "GRAL-SRC-00002": [
+      "GIT-CMD-00001#c1"
+    ],
+    "GRAL-SRC-00003": [
+      "GIT-CMD-00002#c1"
+    ],
+    "GRAL-SRC-00004": [
+      "GIT-CMD-00003#c1"
+    ],
+    "GRAL-SRC-00005": [
+      "GIT-CMD-00004#c1",
+      "GIT-CON-00002#c1"
+    ],
+    "GRAL-SRC-00006": [
+      "GIT-CMD-00008#c1",
+      "GIT-VOC-00002#c1"
+    ],
+    "GRAL-SRC-00007": [
+      "GIT-CMD-00009#c1"
+    ],
+    "GRAL-SRC-00027": [
+      "SQL-CMD-00001#c1"
+    ],
+    "GRAL-SRC-00001": [
+      "CSS-CMP-00002#c1",
+      "CSS-CON-00001#c1",
+      "CSS-CON-00001#c2"
+    ],
+    "GRAL-SRC-00021": [
+      "JS-CMP-00001#c1"
+    ],
+    "GRAL-SRC-00024": [
+      "PY-CMP-00001#c1"
+    ],
+    "GRAL-SRC-00015": [
+      "CSS-CON-00002#c1"
+    ],
+    "GRAL-SRC-00016": [
+      "CSS-CON-00003#c1"
+    ],
+    "GRAL-SRC-00017": [
+      "CSS-CON-00004#c1",
+      "CSS-CON-00004#c2"
+    ],
+    "GRAL-SRC-00025": [
+      "GRAL-CON-00001#c1"
+    ],
+    "GRAL-SRC-00008": [
+      "HTML-CON-00001#c1",
+      "HTML-TEC-00001#c2",
+      "HTML-VOC-00001#c1"
+    ],
+    "GRAL-SRC-00009": [
+      "HTML-CON-00002#c1"
+    ],
+    "GRAL-SRC-00010": [
+      "HTML-CON-00003#c1"
+    ],
+    "GRAL-SRC-00014": [
+      "HTML-CON-00004#c1"
+    ],
+    "GRAL-SRC-00011": [
+      "HTML-CON-00005#c1"
+    ],
+    "GRAL-SRC-00012": [
+      "HTML-CON-00005#c2"
+    ],
+    "GRAL-SRC-00020": [
+      "JS-CON-00002#c1"
+    ],
+    "GRAL-SRC-00023": [
+      "PY-CON-00001#c1"
+    ],
+    "GRAL-SRC-00028": [
+      "SQL-CON-00001#c1"
+    ],
+    "GRAL-SRC-00013": [
+      "HTML-TEC-00001#c1"
+    ],
+    "GRAL-SRC-00018": [
+      "JS-TEC-00001#c1"
+    ],
+    "GRAL-SRC-00019": [
+      "JS-TEC-00001#c2"
+    ],
+    "GRAL-SRC-00022": [
+      "PY-TEC-00001#c1"
+    ],
+    "GRAL-SRC-00026": [
+      "SQL-TEC-00001#c1"
+    ]
+  }
+}

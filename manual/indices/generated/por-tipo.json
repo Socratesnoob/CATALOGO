@@ -1,0 +1,110 @@
+{
+  "_generado": "GENERADO AUTOMÁTICAMENTE por manual/tools/validate.mjs el 2026-08-21. NO EDITAR A MANO.\nÍndice por tipo de entidad.\n",
+  "tipos": {
+    "COMMAND": [
+      "GIT-CMD-00001",
+      "GIT-CMD-00002",
+      "GIT-CMD-00003",
+      "GIT-CMD-00004",
+      "GIT-CMD-00005",
+      "GIT-CMD-00006",
+      "GIT-CMD-00007",
+      "GIT-CMD-00008",
+      "GIT-CMD-00009",
+      "SQL-CMD-00001"
+    ],
+    "COMPARISON": [
+      "CSS-CMP-00002",
+      "GIT-CMP-00002",
+      "GRAL-CMP-00001",
+      "JS-CMP-00001",
+      "PY-CMP-00001"
+    ],
+    "CONCEPT": [
+      "CSS-CON-00001",
+      "CSS-CON-00002",
+      "CSS-CON-00003",
+      "CSS-CON-00004",
+      "GIT-CON-00001",
+      "GIT-CON-00002",
+      "GIT-CON-00003",
+      "GRAL-CON-00001",
+      "HTML-CON-00001",
+      "HTML-CON-00002",
+      "HTML-CON-00003",
+      "HTML-CON-00004",
+      "HTML-CON-00005",
+      "JS-CON-00001",
+      "JS-CON-00002",
+      "PY-CON-00001",
+      "SQL-CON-00001"
+    ],
+    "DECISION": [
+      "MANUAL-DEC-00001"
+    ],
+    "ERROR": [
+      "JS-ERR-00001"
+    ],
+    "OBJECTIVE": [
+      "GRAL-OBJ-00001"
+    ],
+    "PROBLEM": [
+      "CSS-PRB-00001",
+      "GIT-PRB-00001"
+    ],
+    "PROCEDURE": [
+      "CSS-PRC-00001",
+      "GIT-PRC-00001",
+      "HTML-PRC-00001"
+    ],
+    "SHORTCUT": [
+      "VSC-SHT-00001"
+    ],
+    "SOURCE": [
+      "GRAL-SRC-00001",
+      "GRAL-SRC-00002",
+      "GRAL-SRC-00003",
+      "GRAL-SRC-00004",
+      "GRAL-SRC-00005",
+      "GRAL-SRC-00006",
+      "GRAL-SRC-00007",
+      "GRAL-SRC-00008",
+      "GRAL-SRC-00009",
+      "GRAL-SRC-00010",
+      "GRAL-SRC-00011",
+      "GRAL-SRC-00012",
+      "GRAL-SRC-00013",
+      "GRAL-SRC-00014",
+      "GRAL-SRC-00015",
+      "GRAL-SRC-00016",
+      "GRAL-SRC-00017",
+      "GRAL-SRC-00018",
+      "GRAL-SRC-00019",
+      "GRAL-SRC-00020",
+      "GRAL-SRC-00021",
+      "GRAL-SRC-00022",
+      "GRAL-SRC-00023",
+      "GRAL-SRC-00024",
+      "GRAL-SRC-00025",
+      "GRAL-SRC-00026",
+      "GRAL-SRC-00027",
+      "GRAL-SRC-00028"
+    ],
+    "TECHNOLOGY": [
+      "CSS-TEC-00001",
+      "GIT-TEC-00001",
+      "HTML-TEC-00001",
+      "JS-TEC-00001",
+      "PY-TEC-00001",
+      "SQL-TEC-00001"
+    ],
+    "VOCABULARY": [
+      "CSS-VOC-00001",
+      "GIT-VOC-00001",
+      "GIT-VOC-00002",
+      "GIT-VOC-00003",
+      "HTML-VOC-00001",
+      "SQL-VOC-00001"
+    ]
+  }
+}

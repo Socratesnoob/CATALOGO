@@ -1,0 +1,65 @@
+{
+  "_comment": "Campos obligatorios por tipo de entidad. 'common' aplica a los 12 tipos salvo SOURCE, que define su propia forma completa (ver SOURCES.md). El validador exige presencia + tipo básico (string/array/enum); no valida semántica de texto libre.",
+  "id_pattern": "^[A-Z]{2,6}-[A-Z]{3}-[0-9]{5}$",
+  "common_required": ["id", "type", "canonical_name", "aliases", "status", "volatilidad", "created_at", "updated_at", "relations", "claims"],
+  "types": {
+    "TECHNOLOGY": {
+      "code": "TEC",
+      "folder": "content/technologies",
+      "required": ["proposito", "categoria_tecnologia"],
+      "categoria_tecnologia_enum": ["lenguaje", "framework", "libreria", "runtime", "herramienta", "base_de_datos", "servicio", "modelo_ia", "estandar", "protocolo"]
+    },
+    "CONCEPT": {
+      "code": "CON",
+      "folder": "content/concepts",
+      "required": ["definicion_simple", "definicion_tecnica", "nivel"],
+      "nivel_enum": [1, 2, 3, 4, 5]
+    },
+    "VOCABULARY": {
+      "code": "VOC",
+      "folder": "content/vocabulary",
+      "required": ["definicion_simple", "definicion_tecnica"]
+    },
+    "COMMAND": {
+      "code": "CMD",
+      "folder": "content/commands",
+      "required": ["herramienta", "so", "sintaxis", "proposito"],
+      "so_enum": ["linux", "macos", "windows", "multiplataforma"]
+    },
+    "SHORTCUT": {
+      "code": "SHT",
+      "folder": "content/shortcuts",
+      "required": ["aplicacion", "sistema", "combinacion", "funcion"]
+    },
+    "ERROR": {
+      "code": "ERR",
+      "folder": "content/errors",
+      "required": ["mensaje", "tecnologia", "sintoma", "causas"]
+    },
+    "PROBLEM": {
+      "code": "PRB",
+      "folder": "content/problems",
+      "required": ["descripcion", "intenciones_busqueda"]
+    },
+    "PROCEDURE": {
+      "code": "PRC",
+      "folder": "content/procedures",
+      "required": ["pasos", "resultado_esperado", "intenciones_busqueda"]
+    },
+    "OBJECTIVE": {
+      "code": "OBJ",
+      "folder": "content/objectives",
+      "required": ["descripcion"]
+    },
+    "COMPARISON": {
+      "code": "CMP",
+      "folder": "content/comparisons",
+      "required": ["elementos_comparados", "criterios", "conclusion_contextual"]
+    },
+    "DECISION": {
+      "code": "DEC",
+      "folder": "content/decisions",
+      "required": ["objetivo", "alternativas", "decision", "justificacion", "fecha"]
+    }
+  }
+}
