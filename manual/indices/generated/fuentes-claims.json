@@ -1,0 +1,12 @@
+{
+  "_generado": "GENERADO AUTOMÁTICAMENTE por manual/tools/validate.mjs el 2026-08-21. NO EDITAR A MANO.\nQué claims cita cada SOURCE — usado para impact analysis.\n",
+  "fuentes": {
+    "GRAL-SRC-00002": [
+      "GIT-CMD-00001#c1"
+    ],
+    "GRAL-SRC-00001": [
+      "CSS-CON-00001#c1",
+      "CSS-CON-00001#c2"
+    ]
+  }
+}

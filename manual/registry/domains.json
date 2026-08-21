@@ -1,0 +1,8 @@
+{
+  "GRAL": "Contenido transversal, no específico de una sola tecnología (objetivos, comparaciones, fuentes generales).",
+  "MANUAL": "El propio proyecto Manual Maestro (decisiones de arquitectura documentadas como referencia).",
+  "CSS": "CSS (lenguaje de hojas de estilo).",
+  "GIT": "Git (control de versiones).",
+  "VSC": "Visual Studio Code (editor).",
+  "JS": "JavaScript."
+}

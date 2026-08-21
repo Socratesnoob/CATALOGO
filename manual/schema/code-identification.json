@@ -1,0 +1,14 @@
+{
+  "_comment": "Diccionario de lookup: patrón sintáctico reconocible → tecnología. No es una lista de entidades (ver ONTOLOGY.md §9); se consulta, no se recorre por relaciones. Poblar bajo demanda al redactar entradas de código, no de forma exhaustiva por adelantado.",
+  "patterns": [
+    { "pattern": "<div", "technology_id": null, "technology_hint": "HTML", "ambiguity": "baja", "note": "Requiere technology_id de HTML-TEC cuando exista la entidad." },
+    { "pattern": "display: flex;", "technology_id": "CSS-TEC-00001", "ambiguity": "baja" },
+    { "pattern": "const usuario = ", "technology_hint": "JavaScript/TypeScript", "technology_id": null, "ambiguity": "media", "note": "const por sí sola no distingue JS de TS; ambiguo sin más contexto (tipos, imports)." },
+    { "pattern": "def ", "technology_hint": "Python", "technology_id": null, "ambiguity": "baja" },
+    { "pattern": "SELECT * FROM", "technology_hint": "SQL", "technology_id": null, "ambiguity": "media", "note": "Sintaxis compartida entre dialectos (Postgres/MySQL/SQLite); el dialecto exacto requiere más contexto." },
+    { "pattern": "git commit", "technology_id": "GIT-TEC-00001", "ambiguity": "baja" },
+    { "pattern": "npm install", "technology_hint": "npm", "technology_id": null, "ambiguity": "baja" },
+    { "pattern": "useState(", "technology_hint": "React", "technology_id": null, "ambiguity": "baja" },
+    { "pattern": "express()", "technology_hint": "Express", "technology_id": null, "ambiguity": "baja" }
+  ]
+}

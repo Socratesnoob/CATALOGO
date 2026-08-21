@@ -1,0 +1,43 @@
+{
+  "_generado": "GENERADO AUTOMÁTICAMENTE por manual/tools/validate.mjs el 2026-08-21. NO EDITAR A MANO.\nÍndice por tipo de entidad.\n",
+  "tipos": {
+    "COMMAND": [
+      "GIT-CMD-00001"
+    ],
+    "COMPARISON": [
+      "GRAL-CMP-00001"
+    ],
+    "CONCEPT": [
+      "CSS-CON-00001"
+    ],
+    "DECISION": [
+      "MANUAL-DEC-00001"
+    ],
+    "ERROR": [
+      "JS-ERR-00001"
+    ],
+    "OBJECTIVE": [
+      "GRAL-OBJ-00001"
+    ],
+    "PROBLEM": [
+      "CSS-PRB-00001"
+    ],
+    "PROCEDURE": [
+      "CSS-PRC-00001"
+    ],
+    "SHORTCUT": [
+      "VSC-SHT-00001"
+    ],
+    "SOURCE": [
+      "GRAL-SRC-00001",
+      "GRAL-SRC-00002"
+    ],
+    "TECHNOLOGY": [
+      "CSS-TEC-00001",
+      "GIT-TEC-00001"
+    ],
+    "VOCABULARY": [
+      "GIT-VOC-00001"
+    ]
+  }
+}

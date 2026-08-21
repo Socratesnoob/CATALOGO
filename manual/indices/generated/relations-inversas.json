@@ -1,0 +1,63 @@
+{
+  "_generado": "GENERADO AUTOMÁTICAMENTE por manual/tools/validate.mjs el 2026-08-21. NO EDITAR A MANO.\nRelaciones inversas derivadas — no mantener a mano la dirección opuesta.\n",
+  "inversas": {
+    "GIT-TEC-00001": [
+      {
+        "type": "contiene",
+        "target": "GIT-CMD-00001"
+      },
+      {
+        "type": "relacionado_con",
+        "target": "GRAL-CMP-00001"
+      }
+    ],
+    "CSS-TEC-00001": [
+      {
+        "type": "contiene",
+        "target": "CSS-CON-00001"
+      }
+    ],
+    "CSS-PRB-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "CSS-CON-00001"
+      },
+      {
+        "type": "solucionado_por",
+        "target": "CSS-PRC-00001"
+      }
+    ],
+    "GRAL-CMP-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "GRAL-OBJ-00001"
+      }
+    ],
+    "CSS-CON-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "CSS-PRB-00001"
+      },
+      {
+        "type": "pertenece_a",
+        "target": "CSS-TEC-00001"
+      }
+    ],
+    "CSS-PRC-00001": [
+      {
+        "type": "soluciona",
+        "target": "CSS-PRB-00001"
+      }
+    ],
+    "GIT-CMD-00001": [
+      {
+        "type": "pertenece_a",
+        "target": "GIT-TEC-00001"
+      },
+      {
+        "type": "relacionado_con",
+        "target": "GIT-VOC-00001"
+      }
+    ]
+  }
+}

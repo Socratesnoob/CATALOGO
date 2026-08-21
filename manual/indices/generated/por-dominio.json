@@ -1,0 +1,31 @@
+{
+  "_generado": "GENERADO AUTOMÁTICAMENTE por manual/tools/validate.mjs el 2026-08-21. NO EDITAR A MANO.\nÍndice por dominio (prefijo del ID).\n",
+  "dominios": {
+    "GIT": [
+      "GIT-CMD-00001",
+      "GIT-TEC-00001",
+      "GIT-VOC-00001"
+    ],
+    "GRAL": [
+      "GRAL-CMP-00001",
+      "GRAL-OBJ-00001",
+      "GRAL-SRC-00001",
+      "GRAL-SRC-00002"
+    ],
+    "CSS": [
+      "CSS-CON-00001",
+      "CSS-PRB-00001",
+      "CSS-PRC-00001",
+      "CSS-TEC-00001"
+    ],
+    "MANUAL": [
+      "MANUAL-DEC-00001"
+    ],
+    "JS": [
+      "JS-ERR-00001"
+    ],
+    "VSC": [
+      "VSC-SHT-00001"
+    ]
+  }
+}
