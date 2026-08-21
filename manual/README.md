@@ -1,9 +1,13 @@
 # Manual Maestro Funcional de Desarrollo, Tecnología e Inteligencia Artificial
 
-> Estado del proyecto: **FASE 0 — Arquitectura** (ver `FASE-0-INFORME.md`).
-> Este directorio NO contiene todavía el manual redactado. Contiene la
-> arquitectura, los esquemas, las plantillas, los validadores y un pequeño
-> conjunto de entradas de ejemplo que demuestran que el sistema funciona.
+> Estado del proyecto: **Fase 0 completa** (arquitectura — ver
+> `FASE-0-INFORME.md`) **+ Fases 1-6 de contenido real en curso** (ver
+> `CHANGELOG.md` para el detalle de cada una). El usuario autorizó
+> explícitamente continuar más allá del punto de detención de Fase 0 y
+> encadenar fases sin pausar a pedir aprobación en cada una. Hoy: 74
+> entradas (fundamentos de Git, HTML, CSS, JavaScript y Python), todas
+> validadas, con trazabilidad claim→fuente real donde se indica
+> `VERIFICADO`.
 
 ## Qué es esto
 
