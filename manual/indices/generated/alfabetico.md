@@ -4,6 +4,7 @@
 
 - **.gitignore** (`GIT-CON-00003`, CONCEPT)
 - **== vs ===** (`JS-CMP-00001`, COMPARISON)
+- **API** (`GRAL-CON-00001`, CONCEPT)
 - **Área de preparación** (`GIT-CON-00002`, CONCEPT)
 - **Arquitectura física del Manual Maestro** (`MANUAL-DEC-00001`, DECISION)
 - **Atributos HTML** (`HTML-CON-00003`, CONCEPT)

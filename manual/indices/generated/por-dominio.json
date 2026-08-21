@@ -35,6 +35,7 @@
     ],
     "GRAL": [
       "GRAL-CMP-00001",
+      "GRAL-CON-00001",
       "GRAL-OBJ-00001",
       "GRAL-SRC-00001",
       "GRAL-SRC-00002",
@@ -59,7 +60,8 @@
       "GRAL-SRC-00021",
       "GRAL-SRC-00022",
       "GRAL-SRC-00023",
-      "GRAL-SRC-00024"
+      "GRAL-SRC-00024",
+      "GRAL-SRC-00025"
     ],
     "JS": [
       "JS-CMP-00001",

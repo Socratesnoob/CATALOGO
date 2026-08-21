@@ -14,6 +14,10 @@
   "next_review_at": null,
   "descripcion": "El usuario quiere exponer datos/funcionalidad de su aplicación a través de endpoints HTTP consumibles por otros programas (un frontend, otro servicio, un cliente externo).",
   "relations": [
+    { "type": "requiere", "target": "GRAL-CON-00001" },
+    { "type": "requiere", "target": "JS-TEC-00001" },
+    { "type": "requiere", "target": "PY-TEC-00001" },
+    { "type": "requiere", "target": "GIT-TEC-00001" },
     { "type": "relacionado_con", "target": "GRAL-CMP-00001" }
   ],
   "claims": []
@@ -26,29 +30,31 @@ Exponer datos/funcionalidad a través de endpoints HTTP.
 
 ## Qué se necesita
 
-- Un lenguaje/runtime de backend (p. ej. Node.js, Python) — no
-  documentado como `TECHNOLOGY` en este Fase 0.
-- Entender qué es una API — pendiente como `CONCEPT` en la siguiente
-  ronda de contenido (fuera de alcance de Fase 0).
+- Entender qué es una API — `GRAL-CON-00001`.
+- Un lenguaje/runtime de backend: `JS-TEC-00001` (Node.js) o
+  `PY-TEC-00001` (Python) son dos alternativas reales — ver
+  `alternativa_a` en `PY-TEC-00001`, sin ganador universal.
 - Control de versiones (`GIT-TEC-00001`) para el propio código de la API.
 
 ## Prerequisitos
 
-Conceptos de HTTP (métodos, códigos de estado) — no documentados como
-entidad en este Fase 0; se señala explícitamente como omisión pendiente,
-no se rellena con contenido superficial solo para "completar".
+Conceptos de HTTP (métodos, códigos de estado) — **todavía no
+documentados como entidad**; se señala explícitamente como omisión
+pendiente, no se rellena con contenido superficial solo para
+"completar" (regla de veracidad, encargo §4).
 
 ## Decisiones típicas al perseguir este objetivo
 
-`GRAL-CMP-00001` no es una decisión sobre tecnología de API en sí (es
-Git vs GitHub) — se enlaza aquí solo como ejemplo de que un OBJECTIVE
-puede apuntar a COMPARISON/DECISION relevantes; en una ronda de contenido
-real este objetivo enlazaría a una comparación de frameworks de backend.
+`GRAL-CMP-00001` (Git vs GitHub) se enlaza aquí porque todo proyecto de
+API necesita control de versiones y, casi siempre, un lugar donde
+alojarlo — no es una comparación de frameworks de backend (esa
+comparación, p. ej. Express vs FastAPI, no está documentada todavía).
 
 ## Nota de alcance
 
-Esta entrada es deliberadamente incompleta en sus relaciones hacia
-tecnologías y procedimientos reales de creación de una API — completar
-eso pertenece a la redacción de contenido (fuera de Fase 0, ver encargo
-§66). Se incluye para demostrar la forma del tipo `OBJECTIVE`, no como
-guía funcional todavía.
+Esta entrada fue completada en la Fase 6 (tras construir Git/JS/Python
+en las Fases 1-5) con relaciones reales hacia tecnologías existentes.
+Sigue faltando: conceptos de HTTP, comparación de frameworks de
+backend concretos, y un procedimiento paso a paso — no se rellenan
+ahora para no simular una completitud que no existe (control de
+omisiones, encargo §39).

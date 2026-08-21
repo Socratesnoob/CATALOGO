@@ -221,6 +221,12 @@
         "target": "GIT-CON-00003"
       }
     ],
+    "GRAL-OBJ-00001": [
+      {
+        "type": "depende_de",
+        "target": "GRAL-CON-00001"
+      }
+    ],
     "HTML-TEC-00001": [
       {
         "type": "contiene",

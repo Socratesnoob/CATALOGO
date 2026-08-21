@@ -70,3 +70,5 @@
 {"id":"PY-TEC-00001","type":"TECHNOLOGY","domain":"PY","created_at":"2026-08-21","status":"ACTIVO"}
 {"id":"PY-CON-00001","type":"CONCEPT","domain":"PY","created_at":"2026-08-21","status":"ACTIVO"}
 {"id":"PY-CMP-00001","type":"COMPARISON","domain":"PY","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"GRAL-SRC-00025","type":"SOURCE","domain":"GRAL","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"GRAL-CON-00001","type":"CONCEPT","domain":"GRAL","created_at":"2026-08-21","status":"ACTIVO"}

@@ -27,6 +27,7 @@
       "GIT-CON-00001",
       "GIT-CON-00002",
       "GIT-CON-00003",
+      "GRAL-CON-00001",
       "HTML-CON-00001",
       "HTML-CON-00002",
       "HTML-CON-00003",
@@ -81,7 +82,8 @@
       "GRAL-SRC-00021",
       "GRAL-SRC-00022",
       "GRAL-SRC-00023",
-      "GRAL-SRC-00024"
+      "GRAL-SRC-00024",
+      "GRAL-SRC-00025"
     ],
     "TECHNOLOGY": [
       "CSS-TEC-00001",
