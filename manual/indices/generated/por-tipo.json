@@ -20,7 +20,12 @@
       "CSS-CON-00001",
       "GIT-CON-00001",
       "GIT-CON-00002",
-      "GIT-CON-00003"
+      "GIT-CON-00003",
+      "HTML-CON-00001",
+      "HTML-CON-00002",
+      "HTML-CON-00003",
+      "HTML-CON-00004",
+      "HTML-CON-00005"
     ],
     "DECISION": [
       "MANUAL-DEC-00001"
@@ -37,7 +42,8 @@
     ],
     "PROCEDURE": [
       "CSS-PRC-00001",
-      "GIT-PRC-00001"
+      "GIT-PRC-00001",
+      "HTML-PRC-00001"
     ],
     "SHORTCUT": [
       "VSC-SHT-00001"
@@ -49,16 +55,25 @@
       "GRAL-SRC-00004",
       "GRAL-SRC-00005",
       "GRAL-SRC-00006",
-      "GRAL-SRC-00007"
+      "GRAL-SRC-00007",
+      "GRAL-SRC-00008",
+      "GRAL-SRC-00009",
+      "GRAL-SRC-00010",
+      "GRAL-SRC-00011",
+      "GRAL-SRC-00012",
+      "GRAL-SRC-00013",
+      "GRAL-SRC-00014"
     ],
     "TECHNOLOGY": [
       "CSS-TEC-00001",
-      "GIT-TEC-00001"
+      "GIT-TEC-00001",
+      "HTML-TEC-00001"
     ],
     "VOCABULARY": [
       "GIT-VOC-00001",
       "GIT-VOC-00002",
-      "GIT-VOC-00003"
+      "GIT-VOC-00003",
+      "HTML-VOC-00001"
     ]
   }
 }

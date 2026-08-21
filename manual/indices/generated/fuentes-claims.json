@@ -24,6 +24,29 @@
     "GRAL-SRC-00001": [
       "CSS-CON-00001#c1",
       "CSS-CON-00001#c2"
+    ],
+    "GRAL-SRC-00008": [
+      "HTML-CON-00001#c1",
+      "HTML-TEC-00001#c2",
+      "HTML-VOC-00001#c1"
+    ],
+    "GRAL-SRC-00009": [
+      "HTML-CON-00002#c1"
+    ],
+    "GRAL-SRC-00010": [
+      "HTML-CON-00003#c1"
+    ],
+    "GRAL-SRC-00014": [
+      "HTML-CON-00004#c1"
+    ],
+    "GRAL-SRC-00011": [
+      "HTML-CON-00005#c1"
+    ],
+    "GRAL-SRC-00012": [
+      "HTML-CON-00005#c2"
+    ],
+    "GRAL-SRC-00013": [
+      "HTML-TEC-00001#c1"
     ]
   }
 }

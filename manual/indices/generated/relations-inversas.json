@@ -129,6 +129,10 @@
       {
         "type": "contiene",
         "target": "CSS-CON-00001"
+      },
+      {
+        "type": "compatible_con",
+        "target": "HTML-TEC-00001"
       }
     ],
     "CSS-PRB-00001": [
@@ -145,6 +149,70 @@
       {
         "type": "relacionado_con",
         "target": "GIT-CON-00003"
+      }
+    ],
+    "HTML-TEC-00001": [
+      {
+        "type": "contiene",
+        "target": "HTML-CON-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "HTML-CON-00002"
+      },
+      {
+        "type": "contiene",
+        "target": "HTML-CON-00003"
+      },
+      {
+        "type": "contiene",
+        "target": "HTML-CON-00004"
+      },
+      {
+        "type": "contiene",
+        "target": "HTML-CON-00005"
+      }
+    ],
+    "HTML-VOC-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "HTML-CON-00001"
+      }
+    ],
+    "HTML-CON-00003": [
+      {
+        "type": "relacionado_con",
+        "target": "HTML-CON-00001"
+      }
+    ],
+    "HTML-PRC-00001": [
+      {
+        "type": "depende_de",
+        "target": "HTML-CON-00002"
+      },
+      {
+        "type": "depende_de",
+        "target": "HTML-CON-00004"
+      }
+    ],
+    "HTML-CON-00001": [
+      {
+        "type": "contiene",
+        "target": "HTML-CON-00003"
+      },
+      {
+        "type": "pertenece_a",
+        "target": "HTML-TEC-00001"
+      },
+      {
+        "type": "relacionado_con",
+        "target": "HTML-VOC-00001"
+      }
+    ],
+    "HTML-CON-00002": [
+      {
+        "type": "relacionado_con",
+        "target": "HTML-CON-00004"
       }
     ],
     "GRAL-CMP-00001": [

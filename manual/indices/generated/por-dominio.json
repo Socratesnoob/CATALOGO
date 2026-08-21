@@ -31,13 +31,30 @@
       "GRAL-SRC-00004",
       "GRAL-SRC-00005",
       "GRAL-SRC-00006",
-      "GRAL-SRC-00007"
+      "GRAL-SRC-00007",
+      "GRAL-SRC-00008",
+      "GRAL-SRC-00009",
+      "GRAL-SRC-00010",
+      "GRAL-SRC-00011",
+      "GRAL-SRC-00012",
+      "GRAL-SRC-00013",
+      "GRAL-SRC-00014"
     ],
     "CSS": [
       "CSS-CON-00001",
       "CSS-PRB-00001",
       "CSS-PRC-00001",
       "CSS-TEC-00001"
+    ],
+    "HTML": [
+      "HTML-CON-00001",
+      "HTML-CON-00002",
+      "HTML-CON-00003",
+      "HTML-CON-00004",
+      "HTML-CON-00005",
+      "HTML-PRC-00001",
+      "HTML-TEC-00001",
+      "HTML-VOC-00001"
     ],
     "MANUAL": [
       "MANUAL-DEC-00001"
