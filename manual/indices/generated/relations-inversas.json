@@ -155,6 +155,20 @@
       {
         "type": "contiene",
         "target": "JS-CON-00002"
+      },
+      {
+        "type": "alternativa_a",
+        "target": "PY-TEC-00001"
+      }
+    ],
+    "PY-TEC-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "PY-CMP-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "PY-CON-00001"
       }
     ],
     "CSS-TEC-00001": [
@@ -271,6 +285,12 @@
         "target": "HTML-CON-00004"
       }
     ],
+    "JS-CON-00002": [
+      {
+        "type": "compara_con",
+        "target": "PY-CON-00001"
+      }
+    ],
     "GRAL-CMP-00001": [
       {
         "type": "relacionado_con",
@@ -305,6 +325,12 @@
       {
         "type": "pertenece_a",
         "target": "JS-TEC-00001"
+      }
+    ],
+    "PY-CON-00001": [
+      {
+        "type": "pertenece_a",
+        "target": "PY-TEC-00001"
       }
     ],
     "CSS-CON-00002": [

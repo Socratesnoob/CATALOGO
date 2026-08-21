@@ -16,7 +16,8 @@
       "CSS-CMP-00002",
       "GIT-CMP-00002",
       "GRAL-CMP-00001",
-      "JS-CMP-00001"
+      "JS-CMP-00001",
+      "PY-CMP-00001"
     ],
     "CONCEPT": [
       "CSS-CON-00001",
@@ -32,7 +33,8 @@
       "HTML-CON-00004",
       "HTML-CON-00005",
       "JS-CON-00001",
-      "JS-CON-00002"
+      "JS-CON-00002",
+      "PY-CON-00001"
     ],
     "DECISION": [
       "MANUAL-DEC-00001"
@@ -76,13 +78,17 @@
       "GRAL-SRC-00018",
       "GRAL-SRC-00019",
       "GRAL-SRC-00020",
-      "GRAL-SRC-00021"
+      "GRAL-SRC-00021",
+      "GRAL-SRC-00022",
+      "GRAL-SRC-00023",
+      "GRAL-SRC-00024"
     ],
     "TECHNOLOGY": [
       "CSS-TEC-00001",
       "GIT-TEC-00001",
       "HTML-TEC-00001",
-      "JS-TEC-00001"
+      "JS-TEC-00001",
+      "PY-TEC-00001"
     ],
     "VOCABULARY": [
       "CSS-VOC-00001",

@@ -29,6 +29,9 @@
     "GRAL-SRC-00021": [
       "JS-CMP-00001#c1"
     ],
+    "GRAL-SRC-00024": [
+      "PY-CMP-00001#c1"
+    ],
     "GRAL-SRC-00015": [
       "CSS-CON-00002#c1"
     ],
@@ -62,6 +65,9 @@
     "GRAL-SRC-00020": [
       "JS-CON-00002#c1"
     ],
+    "GRAL-SRC-00023": [
+      "PY-CON-00001#c1"
+    ],
     "GRAL-SRC-00013": [
       "HTML-TEC-00001#c1"
     ],
@@ -70,6 +76,9 @@
     ],
     "GRAL-SRC-00019": [
       "JS-TEC-00001#c2"
+    ],
+    "GRAL-SRC-00022": [
+      "PY-TEC-00001#c1"
     ]
   }
 }

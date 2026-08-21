@@ -56,7 +56,10 @@
       "GRAL-SRC-00018",
       "GRAL-SRC-00019",
       "GRAL-SRC-00020",
-      "GRAL-SRC-00021"
+      "GRAL-SRC-00021",
+      "GRAL-SRC-00022",
+      "GRAL-SRC-00023",
+      "GRAL-SRC-00024"
     ],
     "JS": [
       "JS-CMP-00001",
@@ -64,6 +67,11 @@
       "JS-CON-00002",
       "JS-ERR-00001",
       "JS-TEC-00001"
+    ],
+    "PY": [
+      "PY-CMP-00001",
+      "PY-CON-00001",
+      "PY-TEC-00001"
     ],
     "HTML": [
       "HTML-CON-00001",
