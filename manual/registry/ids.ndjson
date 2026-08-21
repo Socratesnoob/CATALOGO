@@ -64,6 +64,13 @@
 {"id":"JS-CON-00001","type":"CONCEPT","domain":"JS","created_at":"2026-08-21","status":"ACTIVO"}
 {"id":"JS-CON-00002","type":"CONCEPT","domain":"JS","created_at":"2026-08-21","status":"ACTIVO"}
 {"id":"JS-CMP-00001","type":"COMPARISON","domain":"JS","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"GRAL-SRC-00026","type":"SOURCE","domain":"GRAL","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"GRAL-SRC-00027","type":"SOURCE","domain":"GRAL","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"GRAL-SRC-00028","type":"SOURCE","domain":"GRAL","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"SQL-TEC-00001","type":"TECHNOLOGY","domain":"SQL","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"SQL-CMD-00001","type":"COMMAND","domain":"SQL","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"SQL-CON-00001","type":"CONCEPT","domain":"SQL","created_at":"2026-08-21","status":"ACTIVO"}
+{"id":"SQL-VOC-00001","type":"VOCABULARY","domain":"SQL","created_at":"2026-08-21","status":"ACTIVO"}
 {"id":"GRAL-SRC-00022","type":"SOURCE","domain":"GRAL","created_at":"2026-08-21","status":"ACTIVO"}
 {"id":"GRAL-SRC-00023","type":"SOURCE","domain":"GRAL","created_at":"2026-08-21","status":"ACTIVO"}
 {"id":"GRAL-SRC-00024","type":"SOURCE","domain":"GRAL","created_at":"2026-08-21","status":"ACTIVO"}

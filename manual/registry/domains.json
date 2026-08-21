@@ -6,5 +6,6 @@
   "VSC": "Visual Studio Code (editor).",
   "JS": "JavaScript.",
   "HTML": "HTML (HyperText Markup Language).",
-  "PY": "Python."
+  "PY": "Python.",
+  "SQL": "SQL (Structured Query Language) — ejemplos de sintaxis referenciados contra PostgreSQL salvo que se indique lo contrario."
 }

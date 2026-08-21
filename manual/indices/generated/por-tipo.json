@@ -10,7 +10,8 @@
       "GIT-CMD-00006",
       "GIT-CMD-00007",
       "GIT-CMD-00008",
-      "GIT-CMD-00009"
+      "GIT-CMD-00009",
+      "SQL-CMD-00001"
     ],
     "COMPARISON": [
       "CSS-CMP-00002",
@@ -35,7 +36,8 @@
       "HTML-CON-00005",
       "JS-CON-00001",
       "JS-CON-00002",
-      "PY-CON-00001"
+      "PY-CON-00001",
+      "SQL-CON-00001"
     ],
     "DECISION": [
       "MANUAL-DEC-00001"
@@ -83,21 +85,26 @@
       "GRAL-SRC-00022",
       "GRAL-SRC-00023",
       "GRAL-SRC-00024",
-      "GRAL-SRC-00025"
+      "GRAL-SRC-00025",
+      "GRAL-SRC-00026",
+      "GRAL-SRC-00027",
+      "GRAL-SRC-00028"
     ],
     "TECHNOLOGY": [
       "CSS-TEC-00001",
       "GIT-TEC-00001",
       "HTML-TEC-00001",
       "JS-TEC-00001",
-      "PY-TEC-00001"
+      "PY-TEC-00001",
+      "SQL-TEC-00001"
     ],
     "VOCABULARY": [
       "CSS-VOC-00001",
       "GIT-VOC-00001",
       "GIT-VOC-00002",
       "GIT-VOC-00003",
-      "HTML-VOC-00001"
+      "HTML-VOC-00001",
+      "SQL-VOC-00001"
     ]
   }
 }

@@ -115,6 +115,22 @@
         "target": "GIT-CMD-00008"
       }
     ],
+    "SQL-TEC-00001": [
+      {
+        "type": "contiene",
+        "target": "SQL-CMD-00001"
+      },
+      {
+        "type": "contiene",
+        "target": "SQL-CON-00001"
+      }
+    ],
+    "SQL-CON-00001": [
+      {
+        "type": "relacionado_con",
+        "target": "SQL-CMD-00001"
+      }
+    ],
     "CSS-CON-00001": [
       {
         "type": "relacionado_con",
@@ -337,6 +353,16 @@
       {
         "type": "pertenece_a",
         "target": "PY-TEC-00001"
+      }
+    ],
+    "SQL-CMD-00001": [
+      {
+        "type": "pertenece_a",
+        "target": "SQL-TEC-00001"
+      },
+      {
+        "type": "relacionado_con",
+        "target": "SQL-VOC-00001"
       }
     ],
     "CSS-CON-00002": [

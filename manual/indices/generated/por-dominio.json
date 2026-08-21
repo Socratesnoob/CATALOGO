@@ -22,6 +22,12 @@
       "GIT-VOC-00002",
       "GIT-VOC-00003"
     ],
+    "SQL": [
+      "SQL-CMD-00001",
+      "SQL-CON-00001",
+      "SQL-TEC-00001",
+      "SQL-VOC-00001"
+    ],
     "CSS": [
       "CSS-CMP-00002",
       "CSS-CON-00001",
@@ -61,7 +67,10 @@
       "GRAL-SRC-00022",
       "GRAL-SRC-00023",
       "GRAL-SRC-00024",
-      "GRAL-SRC-00025"
+      "GRAL-SRC-00025",
+      "GRAL-SRC-00026",
+      "GRAL-SRC-00027",
+      "GRAL-SRC-00028"
     ],
     "JS": [
       "JS-CMP-00001",

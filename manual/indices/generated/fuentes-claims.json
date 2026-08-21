@@ -21,6 +21,9 @@
     "GRAL-SRC-00007": [
       "GIT-CMD-00009#c1"
     ],
+    "GRAL-SRC-00027": [
+      "SQL-CMD-00001#c1"
+    ],
     "GRAL-SRC-00001": [
       "CSS-CMP-00002#c1",
       "CSS-CON-00001#c1",
@@ -71,6 +74,9 @@
     "GRAL-SRC-00023": [
       "PY-CON-00001#c1"
     ],
+    "GRAL-SRC-00028": [
+      "SQL-CON-00001#c1"
+    ],
     "GRAL-SRC-00013": [
       "HTML-TEC-00001#c1"
     ],
@@ -82,6 +88,9 @@
     ],
     "GRAL-SRC-00022": [
       "PY-TEC-00001#c1"
+    ],
+    "GRAL-SRC-00026": [
+      "SQL-TEC-00001#c1"
     ]
   }
 }
